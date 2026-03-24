@@ -1,0 +1,111 @@
+from django.db import models
+from django.core.validators import MinValueValidator,MaxValueValidator
+# Create your models here.
+
+class Usuario(models.Model):
+    nombre = models.CharField(max_length=150)
+
+    apellido = models.CharField(max_length=150,blank=True,null=True)
+
+    email = models.EmailField(unique=True,null=False,blank=False)
+
+    password_hash = models.CharField(max_length=100,null=False,blank=False)
+
+    def __str__(self):
+        return f'Nombre: {self.nombre}, Apellido: {self.apellido}\n Email:{self.email}'
+    
+
+class InfoAcademica(models.Model):
+    carrera = models.CharField(max_length=255)
+
+    semestre = models.CharField(max_length=40)
+
+    usuario = models.OneToOneField(Usuario,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'Carrera: {self.carrera}, Semestre: {self.semestre}'
+
+class Profesor(models.Model):
+    nombre = models.CharField(max_length=150)
+
+    apellido = models.CharField(max_length=150,null=True,blank=True)
+
+    def __str__(self):
+        return f'Nombre: {self.nombre}, Apellido: {self.apellido}'
+    
+
+class Materia(models.Model):
+    nombre = models.CharField(max_length=255)
+
+    profesor = models.ForeignKey(Profesor,on_delete=models.SET_NULL,null=True)
+
+    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE)
+    
+    def __str__(self):
+        return self.nombre
+
+class Horario(models.Model):
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+
+    dias = [
+        ('LUN','Lunes'),
+        ('MAR','Martes'),
+        ('MIE','Miércoles'),
+        ('JUE','Jueves'),
+        ('VIE','Viernes'),
+        ('SAB','Sábado'),
+        ('DOM','Domingo'),
+    ]
+    semana = models.CharField(max_length=10,choices=dias)
+
+    hora_inicio = models.TimeField()
+
+    hora_final = models.TimeField()
+
+    aula = models.CharField(max_length=50)
+
+    def __str__(self):
+        return f'{self.materia.nombre} - {self.semana}'
+    
+class Tarea(models.Model):
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+
+    titulo = models.CharField(max_length=200)
+
+    descripcion = models.TextField()
+
+    fecha_vencimiento = models.DateField()
+
+    estado = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f'Titulo:{self.titulo},descripción:{self.descripcion}\n Estado:{"Pendiente" if self.estado == False else "Completado"}'
+    
+
+class Evaluacion(models.Model):
+    titulo = models.CharField(max_length=200)
+
+    tipos = [
+        ('EX','Examen'),
+        ('PR','Proyecto'),
+        ('OT','Otro'),
+    ]
+    tipo = models.CharField(max_length=15,choices=tipos)
+
+    fecha = models.DateField()
+
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'Titulo: {self.titulo},Tipo:{self.tipo}'
+    
+class Nota(models.Model):
+    valor = models.DecimalField(max_digits=5,decimal_places=2,validators=[
+        MinValueValidator(0),
+        MaxValueValidator(100)
+    ])
+
+    evaluacion = models.ForeignKey(Evaluacion,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'Nota: {self.valor} ,Evaluacion: {self.evaluacion.titulo}'
