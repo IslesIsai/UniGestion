@@ -9,8 +9,9 @@ class Usuario(models.Model):
 
     email = models.EmailField(unique=True,null=False,blank=False)
 
-    password_hash = models.CharField(max_length=100,null=False,blank=False)
+    password = models.CharField(max_length=100,null=False,blank=False)
 
+    foto = models.ImageField(upload_to='perfiles/',blank=True,null=True)
     def __str__(self):
         return f'Nombre: {self.nombre}, Apellido: {self.apellido}\n Email:{self.email}'
     
@@ -18,7 +19,7 @@ class Usuario(models.Model):
 class InfoAcademica(models.Model):
     carrera = models.CharField(max_length=255)
 
-    semestre = models.CharField(max_length=40)
+    semestre = models.PositiveIntegerField()
 
     usuario = models.OneToOneField(Usuario,on_delete=models.CASCADE)
 
@@ -43,9 +44,19 @@ class Materia(models.Model):
     
     activa = models.BooleanField(default=True)
     
+    class Meta:
+        unique_together = ('usuario', 'nombre')
+    
     def __str__(self):
         return self.nombre
 
+class EdificioAula(models.Model):
+    nombre_edificio = models.CharField(max_length=150,blank=True,null=True)
+
+    aula = models.CharField(max_length=50)
+
+    def __str__(self):
+        return f'{self.nombre_edificio} - {self.aula}'
 class Horario(models.Model):
     materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
 
@@ -58,30 +69,40 @@ class Horario(models.Model):
         ('SAB','Sábado'),
         ('DOM','Domingo'),
     ]
-    semana = models.CharField(max_length=10,choices=dias)
+    dia_de_semana = models.CharField(max_length=10,choices=dias)
 
     hora_inicio = models.TimeField()
 
     hora_final = models.TimeField()
 
-    aula = models.CharField(max_length=50)
+    edificio_aula = models.ForeignKey(EdificioAula,on_delete=models.SET_NULL,null=True,blank=True)
 
     def __str__(self):
-        return f'{self.materia.nombre} - {self.semana}'
+        return f'{self.materia.nombre} - {self.dia_de_semana}'
     
+
+
 class Tarea(models.Model):
     materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
 
     titulo = models.CharField(max_length=200)
 
+    prioridad = models.CharField(
+        max_length=10,
+        choices=[
+            ('ALTA','Alta'),
+            ('MEDIA','Media'),
+            ('BAJA','Baja'),],
+        default='MEDIA')
+
     descripcion = models.TextField()
 
     fecha_vencimiento = models.DateField()
 
-    estado = models.BooleanField(default=False)
+    completada = models.BooleanField(default=False)
 
     def __str__(self):
-        return f'Titulo:{self.titulo},descripción:{self.descripcion}\n Estado:{"Pendiente" if self.estado == False else "Completado"}'
+        return f'Titulo:{self.titulo},descripción:{self.descripcion}\n Estado:{"Pendiente" if self.completada == False else "Completado"}'
     
 
 class Evaluacion(models.Model):
@@ -96,6 +117,11 @@ class Evaluacion(models.Model):
 
     fecha = models.DateField()
 
+    ponderacion = models.DecimalField(max_digits=5,decimal_places=2,default=0,validators=[
+        MinValueValidator(0),
+        MaxValueValidator(100)
+    ])
+
     materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
 
     def __str__(self):
@@ -107,7 +133,7 @@ class Nota(models.Model):
         MaxValueValidator(100)
     ])
 
-    evaluacion = models.ForeignKey(Evaluacion,on_delete=models.CASCADE)
+    evaluacion = models.OneToOneField(Evaluacion,on_delete=models.CASCADE)
 
     def __str__(self):
         return f'Nota: {self.valor} ,Evaluacion: {self.evaluacion.titulo}'
