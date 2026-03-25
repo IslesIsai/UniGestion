@@ -131,7 +131,7 @@ class Nota(models.Model):
     valor = models.DecimalField(max_digits=5,decimal_places=2,validators=[
         MinValueValidator(0),
         MaxValueValidator(100)
-    ])
+    ] ,blank=True,null=True)
 
     evaluacion = models.OneToOneField(Evaluacion,on_delete=models.CASCADE)
 

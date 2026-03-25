@@ -1,0 +1,24 @@
+{% extends '../layouts/base.html' %}
+{% block page_css %}
+  
+{% endblock %}
+
+{% block content %}
+    <div class="volver">
+
+    </div>
+    <h1>Detalles</h1>
+    <p>Detalles sobre {{materia.nombre}}</p>
+
+    <div class="linea"></div>
+
+    <h2>{{materia.nombre}}</h2>
+    <h3>{{materia.profesor.nombre}}</h3>
+    <span>{% if materia.activa %}
+      activa
+      {% else %}
+        finalizada
+      </span>
+    {% endif %}
+    
+{% endblock %}

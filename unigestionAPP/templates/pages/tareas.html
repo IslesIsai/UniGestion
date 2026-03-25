@@ -1,0 +1,44 @@
+{% extends '../layouts/base.html' %}
+{% block page_css %}
+  
+{% endblock %}
+
+{% block content %}
+    <div class="volver">
+
+    </div>
+    <h1>Tareas</h1>
+    <p>Todo lo que tienes que hacer</p>
+
+    <div class="container-tarea">
+        <div class="barra">
+            <h3>Materia</h3>
+            <h3>Vencimiento</h3>
+        {% for tarea in tareas %}
+      <div class="tarea">
+        <h4>{{tarea.materia.nombre}}</h4>
+        <p>{{tarea.titulo}}</p>
+        <p>{{tarea.fecha_vencimiento}}</p>
+        </div>
+        {% empty %}
+        <p>no hay tareas</p>
+        {% endfor %}
+    </div>
+
+    <div class="container-evaluaciones">
+        <div class="barra">
+            <h3>Evaluaciones</h3>
+        </div>
+        {% for nota in notass %}
+          <h4>{{nota.evaluacion.titulo}}</h4>
+          <h4>{{nota.evaluacion.materia.nombre}}</h4>
+          <p>{% if nota.valor %}
+                {{nota.valor}}
+                {% else %}
+                Pendiente
+          {% endif %}
+        </p>
+        <div class="editar"></div>
+        {% endfor %}
+    </div>
+{% endblock %}

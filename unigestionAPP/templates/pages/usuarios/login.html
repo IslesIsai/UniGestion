@@ -1,0 +1,29 @@
+{% extends "../../layouts/auth.html" %}
+{% load static %}
+{% block page_css %}
+  
+{% endblock  %}
+
+{% block content %}
+    <div class="logo">
+    <div class="img"></div>
+    <h1>Bienvenido de vuelta!</h1>
+    <p>ingresa datos de inicio</p>
+    </div>
+    <div class="formulario">
+        <form action="">
+            <label for="correo">
+                <input type="text" name="nombre" id="nombre" placeholder="Correo">
+            </label>
+            <label for="password">
+                <input type="text" name="password" id="password" placeholder="Contraseña">
+            </label>
+
+            <button type="submit">Login</button>>
+        </form>
+        <p>--------------------or------------------</p>
+        <input type="button" value="" placeholder="Login with Facebook">
+        <input type="button" value="" placeholder="Login with Google">
+        <p>no tienes cuenta? <a href="">Regístrate</a></p>
+    </div>
+{% endblock %}

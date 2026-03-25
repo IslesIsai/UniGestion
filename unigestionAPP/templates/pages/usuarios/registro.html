@@ -1,0 +1,27 @@
+{% extends "../../layouts/auth.html" %}
+{% load static %}
+{% block page_css %}
+  
+{% endblock  %}
+
+{% block content %}
+    <div class="logo">
+        <div class="img"></div>
+        <h1>Regístrate con nosotros!</h1>
+        <p>ingresar detalles de registro</p>
+    </div>
+    <form action="">
+        <label for="nombre">
+            <input type="text" name="nombre" id="nombre" placeholder="Nombre">
+        </label>
+        <label for="correo">
+            <input type="text" name="correo" id="correo" placeholder="Correo">
+        </label>
+        <label for="password">
+            <input type="password" name="password" id="password" placeholder="Contraseña">
+            <input type="password" name="password" id="password" placeholder="Confirmar contraseña">
+        </label>
+        <button type="submit">Registrarme</button>
+        <p>ya tienes cuenta? Login</p>
+    </form>
+{% endblock %}

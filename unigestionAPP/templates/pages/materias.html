@@ -1,0 +1,41 @@
+{% extends '../layouts/base.html' %}
+{% block page_css %}
+  
+{% endblock %}
+
+{% block content %}
+  <h1>Materias</h1>
+  <p>Gestiona tus asignaturas fácilmente</p>
+
+  <div class="container">
+    <ul>
+        <li><a href="">Todas</a></li>
+        <li><div class="linea"></div></li>
+        <li><a href="">Activas</a></li>
+        <li><div class="linea"></div></li>
+        <li><a href="">Finalizdas</a></li>
+    </ul>
+    <div class="search"></div>
+    <div class="materias">
+        {% for materia in materias %}
+          <h3>{{materia.nombre}}</h3>
+          <p>prof: {{materia.profesor.nombre}}</p>
+          <div class="circulo">
+            {{materia.promedio}}
+          </div>
+          <div class="flecha">
+
+          </div>
+          <div class="dias-semana">
+            <span class="dia">L</span>
+            <span class="dia">M</span>
+            <span class="dia">X</span>
+            <span class="dia">J</span>
+            <span class="dia">D</span>
+            <span class="dia">V</span>
+            <span class="dia">S</span>
+        </div>
+        {% endfor %}
+    </div>
+  </div>
+{% endblock %}

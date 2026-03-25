@@ -1,0 +1,70 @@
+{% extends "../layouts/base.html" %}
+{% load static %}
+{% block page_css %}
+  
+{% endblock  %}
+
+{% block content %}
+  
+<div class="presentacion">
+    <h1>Hola! {{usuario.nombre}}</h1>
+    <h2>Bienvenido a tu panel académico</h2>
+    <div class="perfil"><a href=""></a></div>
+</div>
+
+<div class="clases">
+    <h3>Clases para hoy</h3>
+        <p>Ver todo</p>
+    <div class="clase-grid">
+        {% for materia in materias_hoy %}
+          <div class="clase-card">
+            <h3>{{materia.nombre}}</h3>
+          </div>
+        {% empty %}
+          <p>No hay materias</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="tareas">
+    <h3>Tareas</h3>
+    <p>Ver todo</p>
+    <div class="tarea-grid">
+        {% for tarea in tareas %}
+      <div class="tarea-card">
+        <h4>{{tarea.materia.nombre}}</h4>
+        <p>{{tarea.titulo}}</p>
+        <p>{{tarea.fecha_vencimiento}}</p>
+        </div>
+        {% empty %}
+        <p>no hay tareas</p>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="materias">
+    <h3>Materias</h3>
+    <p>Ver todo</p>
+    {% for materia in materias %}
+        <div class="materia">
+            <h4>{{materia.nombre}}</h4>
+        </div>
+      {% empty %}
+      <p>No hay materias</p>
+    {% endfor %}
+</div>
+
+<div class="progreso">
+    <h3>Progreso académico</h3>
+    <p>Ver todo</p>
+    <div class="contenedor">
+        <h4>{{tarea.completada}} de {{tarea.total}} tareas completadas</h4>
+        <div class="barra">
+
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

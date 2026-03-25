@@ -1,0 +1,23 @@
+{% extends "../../layouts/auth.html" %}
+{% load static %}
+{% block page_css %}
+  
+{% endblock  %}
+
+{% block content %}
+    <div class="logo">
+        <div class="img">
+        </div>
+        <h1>Ingresa el código de verificación</h1>
+        <p>Código de verificación enviado a {{usuari.email}}</p>
+    </div>
+    <div class="confirmar">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+        <input type="text" maxlength="1">
+    </div>
+
+    <p>Reenviar código</p>
+    <button type="submit">Verificar</button>
+{% endblock %}
