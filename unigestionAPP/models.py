@@ -41,6 +41,8 @@ class Materia(models.Model):
 
     usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE)
     
+    activa = models.BooleanField(default=True)
+    
     def __str__(self):
         return self.nombre
 
