@@ -1,7 +1,9 @@
 from django.urls import path
 from . import views
-from unigestionAPP.view.dashboad import dashboard_view
+from unigestionAPP.view import dashboad,materias_view
+
 
 urlpatterns = [
-    path('',dashboard_view,name='Dashboard')
+    path('',dashboad.dashboard_view,name='Dashboard'),
+    path('Materias/',materias_view.lista_materias,name='lista_materias')
 ]

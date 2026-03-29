@@ -9,11 +9,11 @@
 
   <div class="container">
     <ul>
-        <li><a href="">Todas</a></li>
+        <li><a href="{% url 'lista_materias' %}">Todas</a></li>
         <li><div class="linea"></div></li>
-        <li><a href="">Activas</a></li>
+        <li><a href="{% url 'lista_materias' %}?estado=activa" >Activas</a></li>
         <li><div class="linea"></div></li>
-        <li><a href="">Finalizdas</a></li>
+        <li><a href="{% url 'lista_materias' %}?estado=finalizada">Finalizadas</a></li>
     </ul>
     <div class="search"></div>
     <div class="materias">
@@ -23,8 +23,13 @@
           <div class="circulo">
             {{materia.promedio}}
           </div>
+          {% if materia.activa %}
+            <p>Activa</p>
+          {% else %}
+            <p>Finalizadas</p>
+          {% endif %}
           <div class="flecha">
-
+        
           </div>
           <div class="dias-semana">
             <span class="dia">L</span>
@@ -35,6 +40,8 @@
             <span class="dia">V</span>
             <span class="dia">S</span>
         </div>
+        {% empty %}
+          <p>no hay materias para este filtro</p>
         {% endfor %}
     </div>
   </div>
