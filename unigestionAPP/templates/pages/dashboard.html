@@ -16,9 +16,10 @@
     <h3>Clases para hoy</h3>
         <p>Ver todo</p>
     <div class="clase-grid">
-        {% for materia in materias_hoy %}
+        {% for clase in clases %}
           <div class="clase-card">
-            <h3>{{materia.nombre}}</h3>
+            <h3>{{clase.materia.nombre}}</h3>
+            <p>{{clase.hora_inicio}} - {{clase.hora_final}}</p>
           </div>
         {% empty %}
           <p>No hay materias</p>
@@ -34,7 +35,7 @@
       <div class="tarea-card">
         <h4>{{tarea.materia.nombre}}</h4>
         <p>{{tarea.titulo}}</p>
-        <p>{{tarea.fecha_vencimiento}}</p>
+        <p>{{tarea.fecha_vencimiento|date:"m/d/Y"}}</p>
         </div>
         {% empty %}
         <p>no hay tareas</p>
@@ -58,9 +59,9 @@
     <h3>Progreso académico</h3>
     <p>Ver todo</p>
     <div class="contenedor">
-        <h4>{{tarea.completada}} de {{tarea.total}} tareas completadas</h4>
+        <h4>{{completada}} de {{total}} tareas completadas</h4>
         <div class="barra">
-
+        <span>{{porcentaje}}%</span>
         </div>
     </div>
 </div>
