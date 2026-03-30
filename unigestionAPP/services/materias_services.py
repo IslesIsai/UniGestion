@@ -2,7 +2,7 @@ from unigestionAPP.models import Materia
 
 def obtener_materias(estado = None):
     materias = Materia.objects.all()
-
+    
     if estado == 'activa':
         materias = materias.filter(activa = True)
     elif estado == 'finalizada':
@@ -10,4 +10,3 @@ def obtener_materias(estado = None):
 
     return materias
     
-

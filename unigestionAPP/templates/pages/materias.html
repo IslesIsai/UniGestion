@@ -18,6 +18,7 @@
     <div class="search"></div>
     <div class="materias">
         {% for materia in materias %}
+        <a href="{% url 'detalle_materia' materia.id %}" class="fondo">
           <h3>{{materia.nombre}}</h3>
           <p>prof: {{materia.profesor.nombre}}</p>
           <div class="circulo">
@@ -40,6 +41,7 @@
             <span class="dia">V</span>
             <span class="dia">S</span>
         </div>
+        </a>
         {% empty %}
           <p>no hay materias para este filtro</p>
         {% endfor %}

@@ -52,7 +52,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'UniGestion.urls'
+ROOT_URLCONF = 'unigestion.urls'
 
 TEMPLATES = [
     {
@@ -70,7 +70,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'UniGestion.wsgi.application'
+WSGI_APPLICATION = 'unigestion.wsgi.application'
 
 
 # Database

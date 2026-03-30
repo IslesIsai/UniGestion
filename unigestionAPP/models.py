@@ -58,7 +58,7 @@ class EdificioAula(models.Model):
     def __str__(self):
         return f'{self.nombre_edificio} - {self.aula}'
 class Horario(models.Model):
-    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE,related_name='horarios')
 
     dias = [
         ('LUN','Lunes'),

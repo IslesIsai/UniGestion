@@ -19,7 +19,7 @@
         {% for clase in clases %}
           <div class="clase-card">
             <h3>{{clase.materia.nombre}}</h3>
-            <p>{{clase.hora_inicio}} - {{clase.hora_final}}</p>
+            <p>{{clase.hora_inicio|date:"g:i A"}} - {{clase.hora_final|date:"g:i A"}}</p>
           </div>
         {% empty %}
           <p>No hay materias</p>

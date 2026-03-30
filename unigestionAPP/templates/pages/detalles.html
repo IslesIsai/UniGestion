@@ -18,7 +18,40 @@
       activa
       {% else %}
         finalizada
+      {% endif %}
       </span>
+      <div class="dias-semana">
+            <a href="?dia=LUN" class="dia {% if dia_seleccionado == 'LUN' %} activo {% endif %}">L</a>
+            <a href="?dia=MAR" class="dia {% if dia_seleccionado == 'MAR' %} activo {% endif %}">M</a>
+            <a href="?dia=MIE" class="dia {% if dia_seleccionado == 'MIE' %} activo {% endif %}">X</a>
+            <a href="?dia=JUE" class="dia {% if dia_seleccionado == 'JUE' %} activo {% endif %}">J</a>
+            <a href="?dia=VIE" class="dia {% if dia_seleccionado == 'VIE' %} activo {% endif %}">V</a>
+            <a href="?dia=SAB" class="dia {% if dia_seleccionado == 'SAB' %} activo {% endif %}">S</a>
+            <a href="?dia=DOM" class="dia {% if dia_seleccionado == 'DOM' %} activo {% endif %}">D</a>
+        </div>
+
+        <div class="horarios">
+        {% if dia_seleccionado %}
+            {% if horarios %}
+            <h4>Horarios:</h4>
+              {% for horario in horarios %}
+                <div class="horario-card">
+                  
+                  <p>{{horario.hora_inicio|time:"g:i A"}}</p>
+                  <p>{{horario.hora_final|time:"g:i A"}}</p>
+              
+                
+                  {% if horario.edificio_aula %}
+                    <p>Aula: {{ horario.edificio_aula.aula }}</p>
+                  {% endif %}
+              
+                </div>
+              {% endfor %}
+
+              {% else %}
+              <p> No tienes clases pendientes</p>
+
+        {% endif %}
     {% endif %}
-    
+    </div>
 {% endblock %}
