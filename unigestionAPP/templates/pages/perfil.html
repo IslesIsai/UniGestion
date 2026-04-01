@@ -1,0 +1,62 @@
+{% extends "../layouts/base.html" %}
+
+{% load static %}
+
+{% block page_css %}
+{% endblock %}
+
+{% block content %}
+    <h1>Perfil</h1>
+    <p>Tu información personal</p>
+    
+    {% if usuario.foto %}
+        <div class="foto-perfil"></div>
+    {% else %}
+        <div class="no-foto">
+
+        </div>
+    {% endif %}
+    <h2>{{usuario.nombre}} {{usuario.apellido}}</h2>
+
+    
+    <div class="informacion">
+        <h3>Información</h3>
+        <h4>Carrera:</h4>
+        {% if usuario.info.carrera %}
+            <p>{{usuario.info.carrera}}</p>
+        {% else %}
+            <p>termina de configurar tu perfil</p>
+        {% endif %}
+        <h4>Semestre:</h4>
+        {% if usuario.info.semestre %}
+            <p>{{usuario.info.semestre}}</p>
+        {% else %}
+            <p>Termina de configurar tu perfil</p>
+        {% endif %}
+    </div>
+
+    <div class="resumen">
+        <h3>Resumen académico:</h3>
+        <h4>Promedio:</h4>
+        {{usuario.materia.promedio}}
+        <h4>Materias activas/pendientes:</h4>
+        {{usuario.materia.activa}}
+        <h4>Tareas pendientes</h4>
+        {{usuario.tareas.pendientes}}
+    </div>
+
+    <div class="clases">
+        <div class="fondo">
+            {% if usuario.clases.proxima %}
+              <p>{{usuario.clases.proxima.nombre}}</p>
+              <p>{{usuario.clases.proxima.horario.hora_inicio}}</p>
+            {% else %}
+                <p>no tienes clases para hoy</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="logout">
+        <button type="button">Editar</button>
+        <button type="button">Cerrar sesión</button>
+    </div>
+{% endblock %}

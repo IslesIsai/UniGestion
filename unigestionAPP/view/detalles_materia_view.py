@@ -3,7 +3,7 @@ from django.shortcuts import render,get_object_or_404
 from unigestionAPP.services.detalles_materias_services import horario_materia
 
 def detalle_materia(request,materia_id):
-    dia = request.GET.get('dia','').strip()
+    dia = request.GET.get('dia','')
     
     horarios = None
  

@@ -18,7 +18,7 @@
       <div class="tarea">
         <h4>{{tarea.materia.nombre}}</h4>
         <p>{{tarea.titulo}}</p>
-        <p>{{tarea.fecha_vencimiento}}</p>
+        <p>{{tarea.fecha_vencimiento|date:'d/m/Y'}}</p>
         </div>
         {% empty %}
         <p>no hay tareas</p>
@@ -29,7 +29,7 @@
         <div class="barra">
             <h3>Evaluaciones</h3>
         </div>
-        {% for nota in notass %}
+        {% for nota in notas %}
           <h4>{{nota.evaluacion.titulo}}</h4>
           <h4>{{nota.evaluacion.materia.nombre}}</h4>
           <p>{% if nota.valor %}

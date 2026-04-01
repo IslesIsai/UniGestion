@@ -1,25 +1,37 @@
 from django.db import models
 from django.core.validators import MinValueValidator,MaxValueValidator
+from django.contrib.auth.models import AbstractBaseUser,PermissionsMixin
+from unigestionAPP.model.usuarios_model import UsuarioManager
 # Create your models here.
 
-class Usuario(models.Model):
+class Usuario(AbstractBaseUser,PermissionsMixin):
     nombre = models.CharField(max_length=150)
 
-    apellido = models.CharField(max_length=150,blank=True,null=True)
+    apellido = models.CharField(max_length=150,blank=True)
 
-    email = models.EmailField(unique=True,null=False,blank=False)
-
-    password = models.CharField(max_length=100,null=False,blank=False)
+    email = models.EmailField(unique=True)
 
     foto = models.ImageField(upload_to='perfiles/',blank=True,null=True)
-    def __str__(self):
-        return f'Nombre: {self.nombre}, Apellido: {self.apellido}\n Email:{self.email}'
+
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=False)
+
+    fecha_registro = models.DateTimeField(auto_now_add=True)
+
+    objects = UsuarioManager()
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['nombre']
+def __str__(self):
+        return f'{self.nombre} {self.apellido or ""} - {self.email}'
     
 
 class InfoAcademica(models.Model):
     carrera = models.CharField(max_length=255)
 
-    semestre = models.PositiveIntegerField()
+    semestre = models.PositiveIntegerField(
+        validators=[MinValueValidator(1),MaxValueValidator(10)]
+    )
 
     usuario = models.OneToOneField(Usuario,on_delete=models.CASCADE)
 
@@ -40,7 +52,7 @@ class Materia(models.Model):
 
     profesor = models.ForeignKey(Profesor,on_delete=models.SET_NULL,null=True)
 
-    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE)
+    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE,related_name='materias')
     
     activa = models.BooleanField(default=True)
     
@@ -122,7 +134,7 @@ class Evaluacion(models.Model):
         MaxValueValidator(100)
     ])
 
-    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE,related_name='evaluaciones')
 
     def __str__(self):
         return f'Titulo: {self.titulo},Tipo:{self.tipo}'
