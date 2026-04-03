@@ -10,17 +10,24 @@
         <h1>Regístrate con nosotros!</h1>
         <p>ingresar detalles de registro</p>
     </div>
-    <form action="">
+    <form class="registro" method="post" action="{% url 'registro' %}">
+        {% csrf_token %}
         <label for="nombre">
             <input type="text" name="nombre" id="nombre" placeholder="Nombre">
         </label>
-        <label for="correo">
-            <input type="text" name="correo" id="correo" placeholder="Correo">
+        <label for="email">
+            <input type="text" name="email" id="email" placeholder="Correo">
         </label>
         <label for="password">
             <input type="password" name="password" id="password" placeholder="Contraseña">
-            <input type="password" name="password" id="password" placeholder="Confirmar contraseña">
+
+            <input type="password" name="password2" id="password" placeholder="Confirmar contraseña">
         </label>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{message}}</p>
+            {% endfor %}
+        {% endif %}
         <button type="submit">Registrarme</button>
         <p>ya tienes cuenta? Login</p>
     </form>

@@ -12,6 +12,8 @@ class Usuario(models.Model):
     password = models.CharField(max_length=100,null=False,blank=False)
 
     foto = models.ImageField(upload_to='perfiles/',blank=True,null=True)
+
+    fecha_registro = models.DateTimeField(auto_now_add=True)
     def __str__(self):
         return f'Nombre: {self.nombre}, Apellido: {self.apellido}\n Email:{self.email}'
     
