@@ -12,5 +12,6 @@ urlpatterns = [
     path('login/',auth_view.inicio_sesion,name='login'),
     path('',auth_view.comenzar,name='comenzar'),
     path('confirmar/',auth_view.confirmar,name='confirmar'),
+    path('reenviar-codigo/',auth_view.reenviar_codigo,name='reenviar_codigo'),
     path('logout/', auth_view.cerrar_sesion, name='logout')
 ]

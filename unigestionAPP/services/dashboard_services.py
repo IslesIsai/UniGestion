@@ -1,6 +1,6 @@
 from unigestionAPP.models import Horario,Tarea,Materia
 from datetime import datetime
-def horarios_materias():
+def horarios_materias(usuario):
     dias = {
         0:'LUN',
         1:'MAR',
@@ -13,25 +13,23 @@ def horarios_materias():
     hoy_num = datetime.today().weekday()
     hoy = dias[hoy_num]
 
-    horarios_hoy = Horario.objects.filter(dia_de_semana = hoy).order_by('hora_inicio')
+    horarios_hoy = Horario.objects.filter(materia__usuario=usuario,dia_de_semana = hoy).order_by('hora_inicio')
     
     return horarios_hoy
 
 
-def tareas():
-    tareas = Tarea.objects.all()
-    return tareas
+def tareas(usuario):
+    return Tarea.objects.filter(materia__usuario=usuario)
 
     
-def materias():
-    materia = Materia.objects.all()
-    return materia
+def materias(usuario):
+    return Materia.objects.filter(usuario=usuario)
 
-def progreso():
-    completadas = Tarea.objects.filter(completada = True).count()
-    total = Tarea.objects.count()
+def progreso(usuario):
+    completadas = Tarea.objects.filter(materia__usuario=usuario,completada = True).count()
+    total = Tarea.objects.filter(materia__usuario=usuario).count()
 
-    if completadas > 0:
+    if total > 0:
         porcentaje = (completadas / total) * 100
     else:
         porcentaje = 0

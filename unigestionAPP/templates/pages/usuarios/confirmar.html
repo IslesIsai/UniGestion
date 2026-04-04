@@ -9,15 +9,26 @@
         <div class="img">
         </div>
         <h1>Ingresa el código de verificación</h1>
-        <p>Código de verificación enviado a {{usuari.email}}</p>
+        <p>Código de verificación enviado a {{usuario.email}}</p>
     </div>
-    <div class="confirmar">
-        <input type="text" maxlength="1">
-        <input type="text" maxlength="1">
-        <input type="text" maxlength="1">
-        <input type="text" maxlength="1">
-    </div>
+    
+        <form action="" method="post">
+        {% csrf_token %}
 
-    <p>Reenviar código</p>
-    <button type="submit">Verificar</button>
+        <div class="confirmar">
+            <input type="text" name="codigo" maxlength="6" required autocomplete="one-time-code">
+        </div>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+
+            <p><a href="{% url 'reenviar_codigo' %}">Reenviar código</a></p>
+        <button type="submit">Verificar</button>
+        </form>
+    
+    
+
 {% endblock %}

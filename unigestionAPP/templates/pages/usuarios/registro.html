@@ -13,15 +13,19 @@
     <form class="registro" method="post" action="{% url 'registro' %}">
         {% csrf_token %}
         <label for="nombre">
-            <input type="text" name="nombre" id="nombre" placeholder="Nombre">
+            <input type="text" name="nombre" id="nombre" placeholder="Nombre" required>
+        </label>
+        <label for="apellido">
+            <input type="text" name="apellido" id="apellido" placeholder="Apellido" required>
         </label>
         <label for="email">
-            <input type="text" name="email" id="email" placeholder="Correo">
+            <input type="email" name="email" id="email" placeholder="Correo" required>
         </label>
         <label for="password">
-            <input type="password" name="password" id="password" placeholder="Contraseña">
-
-            <input type="password" name="password2" id="password" placeholder="Confirmar contraseña">
+            <input type="password" name="password" id="password" placeholder="Contraseña" required>
+        </label>
+        <label for="password2">
+            <input type="password" name="password2" id="password2" placeholder="Confirmar contraseña" required>
         </label>
         {% if messages %}
             {% for message in messages %}
@@ -29,6 +33,6 @@
             {% endfor %}
         {% endif %}
         <button type="submit">Registrarme</button>
-        <p>ya tienes cuenta? Login</p>
+        <p>ya tienes cuenta? <a href="{% url 'login' %}">Login</a></p>
     </form>
 {% endblock %}

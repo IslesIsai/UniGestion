@@ -9,13 +9,17 @@ class Usuario(models.Model):
 
     email = models.EmailField(unique=True,null=False,blank=False)
 
-    password = models.CharField(max_length=100,null=False,blank=False)
+    password = models.CharField(max_length=255,null=False,blank=False)
 
     foto = models.ImageField(upload_to='perfiles/',blank=True,null=True)
 
     fecha_registro = models.DateTimeField(auto_now_add=True)
+
+    verificado = models.BooleanField(default=False)
+
+    codigo_verificacion = models.CharField(max_length=6,blank=True,null=True)
     def __str__(self):
-        return f'Nombre: {self.nombre}, Apellido: {self.apellido}\n Email:{self.email}'
+        return f'Nombre completo: {self.nombre} {self.apellido} - Email:{self.email}'
     
 
 class InfoAcademica(models.Model):
@@ -42,7 +46,7 @@ class Materia(models.Model):
 
     profesor = models.ForeignKey(Profesor,on_delete=models.SET_NULL,null=True)
 
-    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE)
+    usuario = models.ForeignKey(Usuario,on_delete=models.CASCADE,related_name='materias')
     
     activa = models.BooleanField(default=True)
     
@@ -85,7 +89,7 @@ class Horario(models.Model):
 
 
 class Tarea(models.Model):
-    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE,related_name='tareas')
 
     titulo = models.CharField(max_length=200)
 

@@ -14,10 +14,10 @@
         <form class="login" method="post" action="{% url 'login' %}">
             {% csrf_token %}
             <label for="correo">
-                <input type="text" name="email" id="email" placeholder="Correo">
+                <input type="email" name="email" id="email" placeholder="Correo" required>
             </label>
             <label for="password">
-                <input type="password" name="password" id="password" placeholder="Contraseña">
+                <input type="password" name="password" id="password" placeholder="Contraseña" required>
             </label>
                 {% if messages %}
                     {% for message in messages %}
@@ -29,8 +29,8 @@
             <button type="submit">Login</button>
         </form>
         <p>--------------------or------------------</p>
-        <input type="button" value="" placeholder="Login with Facebook">
-        <input type="button" value="" placeholder="Login with Google">
+        <button type="button">Login with Facebook</button>
+        <button type="button">Login with Google</button>
         <p>no tienes cuenta? <a href="{% url 'registro' %}">Regístrate</a></p>
     </div>
 {% endblock %}

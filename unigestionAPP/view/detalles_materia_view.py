@@ -1,8 +1,14 @@
 from unigestionAPP.models import Materia
-from django.shortcuts import render,get_object_or_404
+from django.shortcuts import render,get_object_or_404,redirect
 from unigestionAPP.services.detalles_materias_services import horario_materia
+from unigestionAPP.view.auth_view import obtener_usuario
 
 def detalle_materia(request,materia_id):
+    usuario = obtener_usuario(request)
+
+    if not usuario:
+        return redirect('login')
+    
     dia = request.GET.get('dia','').strip()
     
     horarios = None
