@@ -9,21 +9,19 @@ class Usuario(AbstractBaseUser,PermissionsMixin):
 
     apellido = models.CharField(max_length=150,blank=True)
 
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True,null=False,blank=False)
+
+    password = models.CharField(max_length=255,null=False,blank=False)
 
     foto = models.ImageField(upload_to='perfiles/',blank=True,null=True)
 
-    is_active = models.BooleanField(default=True)
-    is_staff = models.BooleanField(default=False)
-
     fecha_registro = models.DateTimeField(auto_now_add=True)
 
-    objects = UsuarioManager()
+    verificado = models.BooleanField(default=False)
 
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['nombre']
-def __str__(self):
-        return f'{self.nombre} {self.apellido or ""} - {self.email}'
+    codigo_verificacion = models.CharField(max_length=6,blank=True,null=True)
+    def __str__(self):
+        return f'Nombre completo: {self.nombre} {self.apellido} - Email:{self.email}'
     
 
 class InfoAcademica(models.Model):
@@ -95,7 +93,7 @@ class Horario(models.Model):
 
 
 class Tarea(models.Model):
-    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE,related_name='tareas')
 
     titulo = models.CharField(max_length=200)
 
@@ -145,7 +143,7 @@ class Nota(models.Model):
         MaxValueValidator(100)
     ] ,blank=True,null=True)
 
-    evaluacion = models.OneToOneField(Evaluacion,on_delete=models.CASCADE)
+    evaluacion = models.OneToOneField(Evaluacion,on_delete=models.CASCADE,related_name='nota')
 
     def __str__(self):
         return f'Nota: {self.valor} ,Evaluacion: {self.evaluacion.titulo}'

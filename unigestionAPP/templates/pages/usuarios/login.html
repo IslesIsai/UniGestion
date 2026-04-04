@@ -11,19 +11,26 @@
     <p>ingresa datos de inicio</p>
     </div>
     <div class="formulario">
-        <form action="">
+        <form class="login" method="post" action="{% url 'login' %}">
+            {% csrf_token %}
             <label for="correo">
-                <input type="text" name="nombre" id="nombre" placeholder="Correo">
+                <input type="email" name="email" id="email" placeholder="Correo" required>
             </label>
             <label for="password">
-                <input type="text" name="password" id="password" placeholder="Contraseña">
+                <input type="password" name="password" id="password" placeholder="Contraseña" required>
             </label>
-
-            <button type="submit">Login</button>>
+                {% if messages %}
+                    {% for message in messages %}
+                        {% if message.tags == "error" %}
+                            <p class="error">{{message}}</p>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+            <button type="submit">Login</button>
         </form>
         <p>--------------------or------------------</p>
-        <input type="button" value="" placeholder="Login with Facebook">
-        <input type="button" value="" placeholder="Login with Google">
-        <p>no tienes cuenta? <a href="">Regístrate</a></p>
+        <button type="button">Login with Facebook</button>
+        <button type="button">Login with Google</button>
+        <p>no tienes cuenta? <a href="{% url 'registro' %}">Regístrate</a></p>
     </div>
 {% endblock %}

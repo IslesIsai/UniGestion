@@ -1,12 +1,19 @@
 from django.shortcuts import render,redirect
 from unigestionAPP.services.dashboard_services import horarios_materias,tareas,materias,progreso
+from unigestionAPP.view.auth_view import obtener_usuario
 
 def dashboard_view(request):
-    clases_hoy = horarios_materias()
-    tarea = tareas()
-    materia = materias()
-    completada,total,porcentaje = progreso()
+    usuario = obtener_usuario(request)
+
+    if not usuario:
+       return redirect('login')
+
+    clases_hoy = horarios_materias(usuario)
+    tarea = tareas(usuario)
+    materia = materias(usuario)
+    completada,total,porcentaje = progreso(usuario)
     contexto = {
+      'usuario':usuario,
       'clases':clases_hoy,
       'tareas':tarea,
       'materias':materia,
