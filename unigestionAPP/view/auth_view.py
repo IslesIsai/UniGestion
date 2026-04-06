@@ -17,6 +17,9 @@ def obtener_usuario(request):
     
 
 def registro(request):
+    usuario = obtener_usuario(request)
+    if usuario:
+        return redirect('Dashboard')
     if request.method == 'POST':
         nombre = request.POST.get('nombre')
         apellido = request.POST.get('apellido')
@@ -63,6 +66,9 @@ def registro(request):
 
 
 def inicio_sesion(request):
+    usuario = obtener_usuario(request)
+    if usuario:
+        return redirect('Dashboard')
     if request.method == "POST":
         email = request.POST.get('email').strip().lower()
         password = request.POST.get('password')
@@ -157,4 +163,7 @@ def reenviar_codigo(request):
     return redirect('confirmar')
 
 def comenzar(request):
+    usuario = obtener_usuario(request)
+    if usuario:
+        return redirect('Dashboard')
     return render(request,'pages/usuarios/comenzar.html')

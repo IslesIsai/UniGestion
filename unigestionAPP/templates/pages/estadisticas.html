@@ -1,0 +1,67 @@
+{% extends '../layouts/base.html' %}
+{% load static %}
+
+{% block page_css %}
+<link rel="stylesheet" href="{% static 'css/estadisticas.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="estadisticas-page">
+    <h1>Estadísticas</h1>
+    <p class="subtitulo">Todo tu rendimiento académico</p>
+
+    <div class="circulos">
+        <div class="card-chart">
+            <h3>Tareas</h3>
+            <canvas 
+                id="tareasChart"
+                data-pendientes="{{ tareas_pendientes }}"
+                data-completadas="{{ tareas_completadas }}">
+            </canvas>
+        </div>
+
+        <div class="card-chart">
+            <h3>Evaluaciones</h3>
+            <canvas 
+                id="evaluacionesChart"
+                data-pendientes="{{ evaluaciones_pendientes }}"
+                data-completadas="{{ evaluaciones_completadas }}">
+            </canvas>
+        </div>
+    </div>
+
+    <div class="barras-container">
+        <h3>Promedio por materia</h3>
+        <canvas 
+            id="materiasChart"
+            data-labels='{{ materias_labels|safe }}'
+            data-promedios='{{ materias_promedios|safe }}'>
+        </canvas>
+    </div>
+
+    <div class="materias-box">
+        <div class="estado-box">
+            <h2>Aprobadas <span>{{ aprobadas|length }}</span></h2>
+            {% for materia in aprobadas %}
+                <p>{{ materia.nombre }}</p>
+            {% empty %}
+                <p>No hay materias aprobadas</p>
+            {% endfor %}
+        </div>
+
+        <div class="estado-box">
+            <h2>Reprobadas <span>{{ reprobadas|length }}</span></h2>
+            {% for materia in reprobadas %}
+                <p>{{ materia.nombre }}</p>
+            {% empty %}
+                <p>No hay materias reprobadas</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{% static 'js/estadisticas.js' %}"></script>
+{% endblock %}

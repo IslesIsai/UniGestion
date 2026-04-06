@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from unigestionAPP.view import dashboad,materias_view,detalles_materia_view,auth_view
+from unigestionAPP.view import dashboad,materias_view,detalles_materia_view,auth_view,perfil_view,estadisticas_view
 
 
 
@@ -13,5 +13,7 @@ urlpatterns = [
     path('',auth_view.comenzar,name='comenzar'),
     path('confirmar/',auth_view.confirmar,name='confirmar'),
     path('reenviar-codigo/',auth_view.reenviar_codigo,name='reenviar_codigo'),
-    path('logout/', auth_view.cerrar_sesion, name='logout')
+    path('logout/', auth_view.cerrar_sesion, name='logout'),
+    path('perfil/',perfil_view.perfil_view,name='perfil'),
+    path('estadisticas',estadisticas_view.estadisticas_view,name='estadisticas')
 ]

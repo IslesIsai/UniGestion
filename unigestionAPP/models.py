@@ -128,7 +128,7 @@ class Evaluacion(models.Model):
         MaxValueValidator(100)
     ])
 
-    materia = models.ForeignKey(Materia,on_delete=models.CASCADE)
+    materia = models.ForeignKey(Materia,on_delete=models.CASCADE,related_name='evaluaciones')
 
     def __str__(self):
         return f'Titulo: {self.titulo},Tipo:{self.tipo}'
@@ -139,7 +139,7 @@ class Nota(models.Model):
         MaxValueValidator(100)
     ] ,blank=True,null=True)
 
-    evaluacion = models.OneToOneField(Evaluacion,on_delete=models.CASCADE)
+    evaluacion = models.OneToOneField(Evaluacion,on_delete=models.CASCADE,related_name='nota')
 
     def __str__(self):
         return f'Nota: {self.valor} ,Evaluacion: {self.evaluacion.titulo}'

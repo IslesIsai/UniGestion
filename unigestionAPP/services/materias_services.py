@@ -10,3 +10,4 @@ def obtener_materias(usuario,estado = None):
 
     return materias
     
+ 

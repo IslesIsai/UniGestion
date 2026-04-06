@@ -1,0 +1,61 @@
+{% extends "../layouts/base.html" %}
+
+{% load static %}
+
+{% block page_css %}
+
+{% endblock %}
+
+
+{% block content %}
+    <h1>Perfil</h1>
+    <p>Tu información personal</p>
+
+    {% if usuario.foto %}
+    <div class="foto-perfil"></div>
+    {% else %}
+        <div class="no-foto"></div>
+    {% endif %}
+    <h2>{{usuario.nombre}} {{usuario.apellido}}</h2>
+
+    <div class="informaciones">
+        <h3>Información</h3>
+        <h4>Carrera:</h4>
+        {% if info.carrera %}
+          <p>{{info.carrera}}</p>
+        {% else %}
+            <p>Termina de configurar tu perfil</p>
+        {% endif %}
+        <h4>Semestre:</h4>
+        {% if info.semestre %}
+          <p>{{info.semestre}}</p>
+        {% else %}
+            <p>Termina de configurar tu perfil</p>
+        {% endif %}
+    </div>
+    <div class="resumen">
+        <h3>Resumen académicos</h3>
+        <h4>Promedio general:</h4>
+        {{promedio}}
+        <h4>Materias activas/pendientes:</h4>
+        {{activas}}
+        <h4>Tareas pendientes</h4>
+        {{tareas}}
+    </div>
+
+    <div class="clases">
+        <div class="fondo">
+            {% if proxima %}
+              <p>{{ proxima.materia.nombre }}</p>
+              <p>{{ proxima.get_dia_de_semana_display }}</p>
+              <p>{{ proxima.hora_inicio|time:"g:i A" }}</p>
+              {% else %}
+              <p>no tienes clases programadas</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="logout">
+        <button><a href="">Editar</a></button>
+        <button><a href="{% url 'logout' %}">Cerrar sesión</a></button>
+    </div>
+{% endblock %}
