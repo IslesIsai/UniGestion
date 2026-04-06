@@ -1,10 +1,8 @@
 from django.db import models
 from django.core.validators import MinValueValidator,MaxValueValidator
-from django.contrib.auth.models import AbstractBaseUser,PermissionsMixin
-from unigestionAPP.model.usuarios_model import UsuarioManager
 # Create your models here.
 
-class Usuario(AbstractBaseUser,PermissionsMixin):
+class Usuario(models.Model):
     nombre = models.CharField(max_length=150)
 
     apellido = models.CharField(max_length=150,blank=True)
@@ -41,6 +39,14 @@ class Profesor(models.Model):
 
     apellido = models.CharField(max_length=150,null=True,blank=True)
 
+    usuario = models.ForeignKey(
+        Usuario,
+        on_delete=models.CASCADE,
+        related_name='profesores'
+    )
+    class Meta:
+        unique_together = ('usuario','nombre','apellido')
+        
     def __str__(self):
         return f'Nombre: {self.nombre}, Apellido: {self.apellido}'
     
@@ -64,6 +70,8 @@ class EdificioAula(models.Model):
     nombre_edificio = models.CharField(max_length=150,blank=True,null=True)
 
     aula = models.CharField(max_length=50)
+
+    
 
     def __str__(self):
         return f'{self.nombre_edificio} - {self.aula}'

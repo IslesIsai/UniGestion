@@ -4,16 +4,12 @@ from unigestionAPP.services.detalles_materias_services import horario_materia
 from unigestionAPP.view.auth_view import obtener_usuario
 
 def detalle_materia(request,materia_id):
-<<<<<<< HEAD
-    dia = request.GET.get('dia','')
-=======
     usuario = obtener_usuario(request)
 
     if not usuario:
         return redirect('login')
     
     dia = request.GET.get('dia','').strip()
->>>>>>> 53040d9e22f437921236d9efb7ab6c22a2ceb246
     
     horarios = None
  

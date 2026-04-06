@@ -1,0 +1,26 @@
+{% extends "../../layouts/base.html" %}
+{% load static %}
+{% block page_css %}
+  
+{% endblock %}
+{% block content %}
+<form action="{% url 'crear_materia' %}" method="POST">
+    {% csrf_token %}
+    <label for="nombre">
+        <input type="text" name="nombre" id="nombre" maxlength="255" required>
+    </label>
+    <label for="profesores_existentes">Profesores existentes:</label>
+        <select name="profesor_existente" id="profesor_existente">
+        <option value="">Seleccionar profesor:</option>
+        {% for profesor in profesores %}
+          <option value="{{profesor.id}}">{{profesor.nombre}}</option>
+        {% endfor %}
+    </select>
+    <label for="profesor_nuevo">Profesor nuevo:</label>
+        
+        <input type="text" name="profesor_nuevo" id="profesor_nuevo">
+    
+
+    <button type="submit">Crear materia</button>
+</form>
+{% endblock %}
