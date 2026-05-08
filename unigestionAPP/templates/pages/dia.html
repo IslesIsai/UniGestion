@@ -1,0 +1,24 @@
+{% extends "../layouts/base.html" %}
+
+{% block content %}
+<div class="horario-container">
+
+    <h2>Día {{ dia }}</h2>
+
+    <div class="lista-horarios">
+        {% for h in horarios %}
+            <div class="bloque-horario">
+                <h3>{{ h.materia.nombre }}</h3>
+                <p>{{ h.hora_inicio }} - {{ h.hora_final }}</p>
+
+                {% if h.edificio_aula %}
+                    <span>{{ h.edificio_aula }}</span>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>No tienes clases este día</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

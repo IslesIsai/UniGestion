@@ -1,0 +1,35 @@
+{% extends "../../layouts/auth.html" %}
+{% load static %}
+
+{% block content %}
+<div class="logo">
+    <div class="logo-svg">
+        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 18L14 42L60 66L106 42L60 18Z" stroke="white" stroke-width="4.5" stroke-linejoin="round" fill="none"/>
+            <path d="M30 52V78C30 78 42 92 60 92C78 92 90 78 90 78V52" stroke="white" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <circle cx="60" cy="42" r="5" fill="white"/>
+            <path d="M60 42V100" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <h1>Ingresa el código de verificación</h1>
+    <p>Código de verificación enviado a {{ usuario.email }}</p>
+</div>
+
+<form class="auth-form text-center" action="" method="post">
+    {% csrf_token %}
+
+    <div class="otp-single" style="display:flex;justify-content:center;">
+        <input type="text" name="codigo" maxlength="6" required autocomplete="one-time-code" inputmode="numeric">
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <p class="reenviar"><a href="{% url 'reenviar_codigo' %}">Reenviar Código</a></p>
+
+    <button type="submit" class="btn-submit">Verificar</button>
+</form>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "../layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- Header -->
+<div class="header-dash">
+    <div class="user-info">
+        <div class="avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </div>
+        <div class="greeting">
+            <h1>Hola! {{ usuario.nombre }}</h1>
+            <p>Bienvenido a tu panel académico</p>
+        </div>
+    </div>
+    <a href="{% url 'perfil' %}" class="profile-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+        </svg>
+    </a>
+</div>
+
+<!-- Clases para hoy -->
+<div class="section-header">
+    <h3>Clases para hoy</h3>
+
+</div>
+<div class="clase-grid">
+    {% for clase in clases %}
+    <div class="clase-card">
+        <div class="card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+        </div>
+        <h4>{{ clase.materia.nombre }}</h4>
+        <div class="horario">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            {{ clase.hora_inicio|date:"g:i A" }} - {{ clase.hora_final|date:"g:i A" }}
+        </div>
+    </div>
+    {% empty %}
+    <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <p>No hay clases para hoy</p>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Tareas -->
+<div class="section-header">
+    <h3>Tareas</h3>
+    <a href="{% url 'tareas' %}">Ver todo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+        </svg>
+    </a>
+</div>
+{% if tareas %}
+<div class="task-table">
+    <div class="task-table-header">
+        <span>Materia</span>
+        <span>Tarea</span>
+        <span>Vencimiento</span>
+    </div>
+    {% for tarea in tareas %}
+    <div class="task-table-row">
+        <span>{{ tarea.materia.nombre }}</span>
+        <span>{{ tarea.titulo }}</span>
+        <span class="fecha">{{ tarea.fecha_vencimiento|date:"m/d/Y" }}</span>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><p>No hay tareas</p></div>
+{% endif %}
+
+<!-- Materias -->
+<div class="section-header">
+    <h3>Materias</h3>
+    <a href="{% url 'lista_materias' %}">Ver todo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+        </svg>
+    </a>
+</div>
+<div class="materias-chips">
+    {% for materia in materias %}
+    
+    <span class="materia-chip"><a href="{% url 'detalle_materia' materia.id %}" class="materia-chip-link">{{ materia.nombre }}</a></span>
+    
+    {% empty %}
+    <div class="empty-state"><p>No hay materias</p></div>
+    {% endfor %}
+</div>
+
+<!-- Progreso -->
+<div class="section-header">
+    <h3>Progreso académico</h3>
+    <a href="#">Ver todo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+        </svg>
+    </a>
+</div>
+<div class="progress-card">
+    <h4>{{ completada }} de {{ total }} tareas completadas</h4>
+    <div class="progress-bar-bg">
+        <div class="progress-bar-fill" style="width: {{ porcentaje }}%"></div>
+    </div>
+    <p class="progress-pct">{{ porcentaje }}%</p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "../../layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="detail-header">
+    <a href="{% url 'Dashboard' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+    </a>
+</div>
+
+<h1 class="page-title">Añadir Horario</h1>
+<p class="page-subtitle">Agrega horarios para tus materias</p>
+
+<div class="create-links">
+
+<a href="{% url 'crear_materia' %}">Materia</a>
+<a href="{% url 'añadir_horario' %}">Horario</a>
+<a href="{% url 'crear_tarea' %}">Tarea</a>
+<a href="{% url 'crear_evaluacion' %}">Evaluacion</a>
+
+</div>
+
+
+<form action="{% url 'añadir_horario' %}" method="post" class="auth-form">
+    {% csrf_token %}
+        <select name="materia" id="materia" required>
+            <option value="">Selecciona una materia:</option>
+        {% for materia in materias %}
+          <option value="{{ materia.id }}">{{ materia.nombre }}</option>
+        {% endfor %}
+        </select>
+
+        <select name="dia_de_semana" id="dia_de_semana" required>
+            <option value="">Selecciona el dia</option>
+        {% for valor,texto in dias %}
+            <option value="{{ valor }}">{{ texto }}</option>
+        {% endfor %}
+        </select>
+        <div class="input-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    <input type="time" name="hora_inicio" id="hora_inicio" maxlength="200" required value="{{ hora_inicio|default:'' }}" placeholder="Hora inicial">
+        </div>
+                    <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            <input type="time" name="hora_final" id="hora_final" maxlength="200" required value="{{ hora_final|default:'' }}" placeholder="Hora final">
+
+        </div>
+
+        <select name="edificio_aula" id="edificio_aula">
+        <option value="">Selecciona un aula existente (opcional)</option>
+        {% for ea in edificiosAulas %}
+            <option value="{{ ea.id }}">{{ ea }}</option>
+        {% endfor %}
+    </select>
+        <div class="input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l8-4 6 3v15"/>
+        </svg>
+        <input type="text" name="nuevo_edificio" id="nuevo_edificio" maxlength="200" placeholder="Nuevo edificio (opcional)">
+    </div>
+
+    <div class="input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 22h16"/>
+            <path d="M6 18V8a2 2 0 012-2h8a2 2 0 012 2v10"/>
+            <path d="M9 12h6"/>
+        </svg>
+        <input type="text" name="nuevo_aula" id="nuevo_aula" maxlength="200" placeholder="Nueva aula">
+    </div>
+
+    {% if messages %}
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+
+    <button type="submit">Añadir horario</button>
+        </form>
+        
+
+
+{% endblock %}
+

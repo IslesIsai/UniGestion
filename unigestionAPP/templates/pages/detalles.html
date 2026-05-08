@@ -1,0 +1,67 @@
+{% extends '../layouts/base.html' %}
+
+{% block content %}
+<div class="detail-header">
+    <a href="{% url 'lista_materias' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+    </a>
+    <span class="text-muted">{{ usuario.nombre }}</span>
+</div>
+
+<h1 class="page-title">Detalles</h1>
+<p class="page-subtitle">Detalles sobre {{ materia.nombre }}</p>
+
+<div class="info-card">
+    <h3>{{ materia.nombre }}</h3>
+    <div class="info-row">
+        <span class="label">Profesor</span>
+        <span class="value">{{ materia.profesor.nombre }}</span>
+    </div>
+    <div class="info-row">
+        <span class="label">Estado</span>
+        {% if materia.activa %}
+            <span class="badge activa">Activa</span>
+        {% else %}
+            <span class="badge finalizada">Finalizada</span>
+        {% endif %}
+    </div>
+</div>
+
+<div class="dias-semana mt-md" style="justify-content:center;">
+    <a href="?dia=LUN" class="dia {% if dia_seleccionado == 'LUN' %}selected{% endif %}">L</a>
+    <a href="?dia=MAR" class="dia {% if dia_seleccionado == 'MAR' %}selected{% endif %}">M</a>
+    <a href="?dia=MIE" class="dia {% if dia_seleccionado == 'MIE' %}selected{% endif %}">X</a>
+    <a href="?dia=JUE" class="dia {% if dia_seleccionado == 'JUE' %}selected{% endif %}">J</a>
+    <a href="?dia=VIE" class="dia {% if dia_seleccionado == 'VIE' %}selected{% endif %}">V</a>
+    <a href="?dia=SAB" class="dia {% if dia_seleccionado == 'SAB' %}selected{% endif %}">S</a>
+    <a href="?dia=DOM" class="dia {% if dia_seleccionado == 'DOM' %}selected{% endif %}">D</a>
+</div>
+
+{% if dia_seleccionado %}
+<div class="mt-md">
+    {% if horarios %}
+        <h3 style="font-size:.9rem;color:var(--text-muted);margin-bottom:10px;">Horarios:</h3>
+        {% for horario in horarios %}
+        <div class="horario-card">
+            <div class="time-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+            </div>
+            <div>
+                <p>{{ horario.hora_inicio|time:"g:i A" }} - {{ horario.hora_final|time:"g:i A" }}</p>
+                {% if horario.edificio_aula %}
+                <p>Aula: {{ horario.edificio_aula.aula }}</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state"><p>No tienes clases este día</p></div>
+    {% endif %}
+{% endif %}
+</div>
+{% endblock %}

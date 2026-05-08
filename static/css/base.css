@@ -1,0 +1,821 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ======================== RESET ======================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #181b20;
+  --bg-card: #1e2228;
+  --bg-card-light: #f0f2f5;
+  --border: #2a3040;
+  --border-accent: #2d6a9f;
+  --text: #f0f0f2;
+  --text-muted: #7b8290;
+  --text-dark: #1a1d23;
+  --accent: #3b8ad9;
+  --accent-soft: rgba(59,138,217,0.15);
+  --btn-light: #e4e5e7;
+  --green: #34c759;
+  --red: #ff453a;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 2px 16px rgba(0,0,0,0.25);
+}
+
+html { font-size: 16px; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; }
+button { cursor: pointer; font-family: inherit; }
+input, select, textarea { font-family: inherit; }
+
+main {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0 20px;
+  padding-bottom: 90px;
+}
+
+/* =================== AUTH PAGES =================== */
+/* -- Graduation cap SVG placeholder handled via .logo-svg -- */
+.logo-svg {
+  display: flex;
+  justify-content: center;
+  margin: 48px 0 20px;
+}
+.logo-svg svg { width: 110px; height: 110px; }
+
+.logo { text-align: center; margin-bottom: 32px; }
+.logo h1 {
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.logo p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* -- Welcome / Comenzar page -- */
+.comenzar-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  text-align: center;
+  padding: 40px 24px;
+}
+.comenzar-page .logo-svg { margin-bottom: 60px; }
+.comenzar-page .logo-svg svg { width: 180px; height: 180px; }
+.comenzar-page h1 { font-size: 1.9rem; font-weight: 300; margin-bottom: 14px; line-height: 1.3; }
+.comenzar-page h2 { font-size: 0.95rem; font-weight: 400; color: var(--text-muted); margin-bottom: 60px; }
+.comenzar-page .btn-comenzar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  padding: 18px;
+  background: var(--btn-light);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 16px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.comenzar-page .btn-comenzar svg { width: 20px; height: 20px; }
+
+/* -- Auth forms -- */
+.auth-form { display: flex; flex-direction: column; gap: 16px; }
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 1.5px solid var(--border-accent);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  transition: border-color .2s;
+}
+.input-wrap:focus-within { border-color: var(--accent); }
+.input-wrap svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--accent); opacity: .7; }
+.input-wrap input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+.input-wrap input::placeholder { color: var(--text-muted); }
+.input-wrap .toggle-pw {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  padding: 0;
+}
+.input-wrap .toggle-pw svg { width: 20px; height: 20px; cursor: pointer; }
+
+.btn-submit {
+  width: 100%;
+  padding: 18px;
+  background: var(--btn-light);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 12px;
+  transition: opacity .2s;
+}
+.btn-submit:active { opacity: .8; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin: 4px 0;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.93rem;
+  font-weight: 500;
+}
+.btn-social svg { width: 22px; height: 22px; }
+
+.auth-footer {
+  text-align: center;
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.auth-footer a { font-weight: 600; }
+
+/* -- Confirmar (OTP) -- */
+.otp-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 28px 0 40px;
+}
+.otp-inputs input {
+  width: 56px;
+  height: 56px;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  outline: none;
+  transition: border-color .2s;
+}
+.otp-inputs input:focus { border-color: var(--accent); }
+
+.otp-single input {
+  width: 100%;
+  max-width: 300px;
+  padding: 16px;
+  text-align: center;
+  font-size: 1.4rem;
+  letter-spacing: 12px;
+  font-weight: 600;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  outline: none;
+}
+.otp-single input:focus { border-color: var(--accent); }
+
+.reenviar {
+  text-align: center;
+  margin: 20px 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.error {
+  color: var(--red);
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 4px 0;
+}
+
+/* =================== DASHBOARD =================== */
+.header-dash {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0 24px;
+}
+.header-dash .user-info { display: flex; align-items: center; gap: 12px; }
+.header-dash .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a3a5c, #2d6a9f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.header-dash .avatar svg { width: 24px; height: 24px; color: var(--text); }
+.header-dash .greeting h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.header-dash .greeting p { font-size: 0.8rem; color: var(--text-muted); }
+.header-dash .profile-link svg { width: 26px; height: 26px; color: var(--text-muted); }
+
+/* Sections */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 22px 0 12px;
+}
+.section-header h3 { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+.section-header a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.section-header a svg { width: 14px; height: 14px; }
+
+/* Class cards */
+.clase-grid { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 4px; }
+.clase-card {
+  min-width: 160px;
+  background: var(--bg-card-light);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  color: var(--text-dark);
+}
+.clase-card .card-icon { margin-bottom: 10px; }
+.clase-card .card-icon svg { width: 28px; height: 28px; color: var(--border-accent); }
+.clase-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+.clase-card .horario {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: #555;
+}
+.clase-card .horario svg { width: 14px; height: 14px; }
+
+/* Tasks table */
+.task-table {
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.task-table-header {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 0.8fr;
+  padding: 10px 14px;
+  background: var(--border-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #fff;
+}
+.task-table-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 0.8fr;
+  padding: 10px 14px;
+  background: var(--bg-card-light);
+  color: var(--text-dark);
+  font-size: 0.82rem;
+  border-top: 1px solid #e2e4e8;
+}
+.task-table-row .fecha { color: var(--accent); font-weight: 500; }
+
+/* Materias chips */
+.materia-chip-link{ text-decoration: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;}
+.materias-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.materia-chip {
+  padding: 12px 22px;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  border-radius: 30px;
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* Progress */
+.progress-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px;
+  position: relative;
+}
+.progress-card h4 { font-size: 0.88rem; font-weight: 500; margin-bottom: 12px; }
+.progress-bar-bg {
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--accent));
+  border-radius: 4px;
+  transition: width .4s ease;
+}
+.progress-pct {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 6px;
+}
+
+/* FAB */
+.fab {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  z-index: 90;
+}
+.fab svg { width: 24px; height: 24px; color: #fff; }
+
+/* =================== NAVBAR =================== */
+.navbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #0d0f12;
+  border-top: 1px solid var(--border);
+  z-index: 100;
+}
+.navbar ul {
+  display: flex;
+  justify-content: space-around;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 10px 0 env(safe-area-inset-bottom, 8px);
+}
+.navbar li { flex: 1; }
+.navbar a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  padding: 4px 0;
+  transition: color .2s;
+}
+.navbar a:hover, .navbar a.active { color: var(--text); }
+.navbar a svg { width: 22px; height: 22px; }
+
+/* =================== MATERIAS PAGE =================== */
+.page-title { font-size: 1.5rem; font-weight: 700; margin-top: 20px; }
+.page-subtitle { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
+
+.tabs {
+  display: flex;
+  gap: 0;
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 20px;
+}
+.tabs a {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all .2s;
+}
+.tabs a.active, .tabs a:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.materia-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: transform .15s;
+}
+.materia-card:active { transform: scale(.98); }
+.materia-card .materia-info { flex: 1; }
+.materia-card .materia-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 2px; }
+.materia-card .materia-info p { font-size: 0.8rem; color: var(--text-muted); }
+.materia-card .promedio-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.materia-card .badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.materia-card .badge.activa { background: rgba(52,199,89,.15); color: var(--green); }
+.materia-card .badge.finalizada { background: rgba(255,69,58,.1); color: var(--red); }
+.materia-card .arrow svg { width: 18px; height: 18px; color: var(--text-muted); }
+
+.dias-semana {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.dia {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+.dia.selected, .dia:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* =================== DETALLES =================== */
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+.detail-header .back-link { color: var(--text-muted); }
+.detail-header .back-link svg { width: 22px; height: 22px; }
+
+.horario-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.horario-card .time-icon svg { width: 20px; height: 20px; color: var(--accent); }
+.horario-card p { font-size: 0.88rem; color: var(--text-muted); }
+.horario-card p:first-of-type { color: var(--text); font-weight: 500; }
+
+/* =================== PERFIL =================== */
+.perfil-page { text-align: center; }
+.perfil-page .foto {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1a3a5c, #2d6a9f);
+  margin: 20px auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.perfil-page .foto svg { width: 44px; height: 44px; color: #fff; }
+.perfil-page h2 { font-size: 1.2rem; margin-bottom: 24px; }
+
+.info-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: left;
+  margin-bottom: 14px;
+}
+.info-card h3 {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.info-row:last-child { border-bottom: none; }
+.info-row .label { color: var(--text-muted); }
+.info-row .value { font-weight: 500; }
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.btn-outline {
+  flex: 1;
+  padding: 14px;
+  background: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.btn-danger {
+  flex: 1;
+  padding: 14px;
+  background: rgba(255,69,58,.1);
+  color: var(--red);
+  border: 1.5px solid rgba(255,69,58,.2);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* =================== TAREAS PAGE =================== */
+.evaluaciones-card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.evaluaciones-card .eval-info h4 { font-size: 0.9rem; font-weight: 500; }
+.evaluaciones-card .eval-info p { font-size: 0.78rem; color: var(--text-muted); }
+.evaluaciones-card .eval-nota {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.evaluaciones-card .pendiente { color: var(--text-muted); font-style: italic; }
+
+/* =================== CREATION FORMS =================== */
+.form-page { padding-top: 20px; }
+.form-page form { display: flex; flex-direction: column; gap: 16px; }
+.form-page select {
+  width: 100%;
+  padding: 16px 18px;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.93rem;
+  outline: none;
+  appearance: none;
+}
+.form-page select:focus { border-color: var(--accent); }
+
+/* =================== EMPTY STATE =================== */
+.empty-state {
+  text-align: center;
+  padding: 32px 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.empty-state svg { width: 48px; height: 48px; margin-bottom: 12px; opacity: .4; }
+
+/* =================== UTILITIES =================== */
+.mt-sm { margin-top: 8px; }
+.mt-md { margin-top: 16px; }
+.mt-lg { margin-top: 28px; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.hidden { display: none; }
+
+
+
+/* Horario css */
+/* CONTENEDOR GENERAL */
+.horario-container {
+    padding: 20px;
+    color: #fff;
+}
+
+/* HEADER */
+.horario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.horario-header h2 {
+    font-size: 22px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.horario-header p {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-top: 3px;
+}
+
+/* BOTÓN SUBIR */
+.btn-subir {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    color: #fff;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-subir:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* HEADER DEL CALENDARIO */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.calendar-header span {
+    font-weight: 500;
+}
+
+/* BOTONES DE NAVEGACIÓN */
+.calendar-nav a {
+    margin-left: 8px;
+    text-decoration: none;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.calendar-nav a:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* DÍAS DE LA SEMANA */
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-top: 15px;
+    font-size: 12px;
+    color: #9ca3af;
+    text-align: center;
+}
+
+/* GRID DEL CALENDARIO */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* CADA DÍA */
+.day {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none;
+    color: white;
+    transition: 0.2s;
+}
+
+/* HOVER */
+.day:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* DÍA ACTIVO (opcional luego) */
+.day.active {
+    background: rgba(255,255,255,0.15);
+}
+
+/* DÍA CON CLASES (para después 🔥) */
+.day.has-class {
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* ========================= */
+/* PANTALLA DE DÍA (DETALLE) */
+/* ========================= */
+
+.lista-horarios {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* TARJETA DE MATERIA */
+.bloque-horario {
+    padding: 15px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(4px);
+    transition: 0.2s;
+}
+
+.bloque-horario:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+/* NOMBRE MATERIA */
+.bloque-horario h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* HORAS */
+.bloque-horario p {
+    margin: 5px 0;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+/* AULA */
+.bloque-horario span {
+    font-size: 12px;
+    color: #d1d5db;
+}
+
+ 
+
+/* efecto más pro */
+.day.has-class::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: #60a5fa;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 6px;
+}

@@ -1,0 +1,66 @@
+{% extends "../../layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="detail-header">
+    <a href="{% url 'evaluaciones' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+    </a>
+</div>
+
+<h1 class="page-title">
+    {% if nota_existente %}
+        Editar Nota
+    {% else %}
+        Añadir Nota
+    {% endif %}
+</h1>
+
+<p class="page-subtitle">Registra la calificación de esta evaluación</p>
+
+<div class="form-page">
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
+
+        <div class="input-wrap">
+            <input type="text" value="{{ evaluacion.titulo }}" disabled>
+        </div>
+
+        <div class="input-wrap">
+            <input type="text" value="{{ evaluacion.materia.nombre }}" disabled>
+        </div>
+
+        <div class="input-wrap">
+            <input type="text" value="{{ evaluacion.tipo }}" disabled>
+        </div>
+
+        <div class="input-wrap">
+            <input type="number"
+                   name="calificacion"
+                   id="calificacion"
+                   step="0.01"
+                   min="0"
+                   max="100"
+                   required
+                   value="{% if calificacion %}{{ calificacion }}{% elif nota_existente %}{{ nota_existente.calificacion }}{% endif %}"
+                   placeholder="Nota obtenida">
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <button type="submit" class="btn-submit">
+            {% if nota_existente %}
+                Actualizar nota
+            {% else %}
+                Guardar nota
+            {% endif %}
+        </button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends '../layouts/base.html' %}
+
+{% block content %}
+<h1 class="page-title">Materias</h1>
+<p class="page-subtitle">Gestiona tus asignaturas fácilmente</p>
+
+<div class="tabs">
+    <a href="{% url 'lista_materias' %}" class="{% if not request.GET.estado %}active{% endif %}">Todas</a>
+    <a href="{% url 'lista_materias' %}?estado=activa" class="{% if request.GET.estado == 'activa' %}active{% endif %}">Activas</a>
+    <a href="{% url 'lista_materias' %}?estado=finalizada" class="{% if request.GET.estado == 'finalizada' %}active{% endif %}">Finalizadas</a>
+</div>
+
+{% for materia in materias %}
+<a href="{% url 'detalle_materia' materia.id %}" class="materia-card">
+    <div class="materia-info">
+        <h3>{{ materia.nombre }}</h3>
+        <p>Prof: {{ materia.profesor.nombre|default:"Sin profesor" }}</p>
+        {% if materia.activa %}
+            <span class="badge activa">Activa</span>
+        {% else %}
+            <span class="badge finalizada">Finalizada</span>
+        {% endif %}
+        <div class="dias-semana">
+            <span class="dia">L</span>
+            <span class="dia">M</span>
+            <span class="dia">X</span>
+            <span class="dia">J</span>
+            <span class="dia">V</span>
+            <span class="dia">S</span>
+            <span class="dia">D</span>
+        </div>
+    </div>
+    <div class="promedio-circle">{{ materia.promedio }}</div>
+    <div class="arrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+        </svg>
+    </div>
+</a>
+{% empty %}
+<div class="empty-state">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+    </svg>
+    <p>No hay materias para este filtro</p>
+</div>
+{% endfor %}
+{% endblock %}

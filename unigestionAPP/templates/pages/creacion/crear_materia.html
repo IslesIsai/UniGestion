@@ -1,0 +1,65 @@
+{% extends "../../layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="detail-header">
+    <a href="{% url 'Dashboard' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+    </a>
+</div>
+
+<h1 class="page-title">Nueva Materia</h1>
+<p class="page-subtitle">Agrega una asignatura a tu plan</p>
+
+<div class="create-links">
+
+<a href="{% url 'crear_materia' %}">Materia</a>
+<a href="{% url 'añadir_horario' %}">Horario</a>
+<a href="{% url 'crear_tarea' %}">Tarea</a>
+<a href="{% url 'crear_evaluacion' %}">Evaluacion</a>
+
+</div>
+
+
+<div class="form-page">
+    <form action="{% url 'crear_materia' %}" method="POST" class="auth-form">
+        {% csrf_token %}
+
+        <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+            </svg>
+            <input type="text" name="nombre" id="nombre" maxlength="255" placeholder="Nombre de la materia" required>
+        </div>
+
+        <select name="profesor_existente" id="profesor_existente">
+            <option value="">Seleccionar profesor existente</option>
+            {% for profesor in profesores %}
+            <option value="{{ profesor.id }}">{{ profesor.nombre }}
+                {% if profesor.apellido %}
+                    {{ profesor.apellido}}
+                {% endif %}
+            </option>
+            {% endfor %}
+        </select>
+
+        <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <input type="text" name="profesor_nuevo" id="profesor_nuevo" placeholder="O escribir profesor nuevo">
+        </div>
+
+        <button type="submit" class="btn-submit">Crear materia</button>
+        {% if messages %}
+            {% for message in messages %}
+                <p class="error">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    </form>
+</div>
+{% endblock %}

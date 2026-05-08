@@ -1,0 +1,44 @@
+{% extends '../layouts/base.html' %}
+
+{% block content %}
+<div class="detail-header">
+    <a href="{% url 'Dashboard' %}" class="back-link">Volver</a>
+</div>
+
+<h1 class="page-title">Estadísticas</h1>
+<p class="page-subtitle">Resumen de tu progreso académico</p>
+
+<div class="info-card" style="text-align:left; margin-bottom: 16px;">
+    <h3>Tareas</h3>
+    <div class="info-row"><span class="label">Pendientes</span><span class="value">{{ tareas_pendientes }}</span></div>
+    <div class="info-row"><span class="label">Completadas</span><span class="value">{{ tareas_completadas }}</span></div>
+</div>
+
+<div class="info-card" style="text-align:left; margin-bottom: 16px;">
+    <h3>Evaluaciones</h3>
+    <div class="info-row"><span class="label">Pendientes</span><span class="value">{{ evaluaciones_pendientes }}</span></div>
+    <div class="info-row"><span class="label">Completadas</span><span class="value">{{ evaluaciones_completadas }}</span></div>
+</div>
+
+<div class="info-card" style="text-align:left; margin-bottom: 16px;">
+    <h3>Materias aprobadas</h3>
+    {% if aprobadas %}
+        {% for materia in aprobadas %}
+            <div class="info-row"><span class="label">{{ materia.nombre }}</span><span class="value">{{ materia.promedio }}</span></div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">Todavía no hay materias aprobadas con promedio calculado.</p>
+    {% endif %}
+</div>
+
+<div class="info-card" style="text-align:left; margin-bottom: 16px;">
+    <h3>Materias reprobadas</h3>
+    {% if reprobadas %}
+        {% for materia in reprobadas %}
+            <div class="info-row"><span class="label">{{ materia.nombre }}</span><span class="value">{{ materia.promedio }}</span></div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">No hay materias reprobadas con promedio calculado.</p>
+    {% endif %}
+</div>
+{% endblock %}

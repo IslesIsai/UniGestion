@@ -1,0 +1,55 @@
+{% extends "../layouts/base.html" %}
+{% load static %}
+{% block content %}
+<div class="horario-container">
+
+    <!-- HEADER -->
+    <div class="horario-header">
+        <div>
+            <h2>Horarios</h2>
+            <p>Administra tu horario educativo</p>
+        </div>
+
+        <a href="{% url 'añadir_horario' %}" class="btn-subir">
+            Subir
+        </a>
+    </div>
+
+    <!-- MES -->
+    <div class="calendar-header">
+        <span>{{ nombre_mes }} {{ año }}</span>
+
+        <div class="calendar-nav">
+    <a href="?dir=anterior&mes={{ mes }}&año={{ año }}">&#60;</a>
+    <a href="?dir=siguiente&mes={{ mes }}&año={{ año }}">&#62;</a>
+</div>
+    </div>
+
+    <!-- DÍAS -->
+    <div class="calendar-days">
+        <span>Lun</span>
+        <span>Mar</span>
+        <span>Mié</span>
+        <span>Jue</span>
+        <span>Vie</span>
+        <span>Sab</span>
+        <span>Dom</span>
+        
+    </div>
+
+    <!-- GRID -->
+    <div class="calendar-grid">
+        {% for dia in dias %}
+    {% if dia %}
+        <a href="{% url 'horario_dia' dia.numero %}?mes={{ mes }}&año={{ año }}"
+           class="day {% if dia.tiene_tarea %}has-task{% endif %}">
+            {{ dia.numero }}
+        </a>
+    {% else %}
+        <div></div>
+    {% endif %}
+{% endfor %}
+    </div>
+
+</div>
+{% endblock %}
