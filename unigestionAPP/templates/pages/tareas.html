@@ -14,39 +14,75 @@
 
 {% if tareas %}
 <div class="task-table">
+
     <div class="task-table-header">
         <span>Materia</span>
         <span>Tarea</span>
         <span>Vencimiento</span>
+        <span>Acciones</span>
     </div>
+
     {% for tarea in tareas %}
     <div class="task-table-row">
+
         <span>{{ tarea.materia.nombre }}</span>
+
         <span>{{ tarea.titulo }}</span>
-        <span class="fecha">{{ tarea.fecha_vencimiento|date:"d/m/Y" }}</span>
+
+        <span class="fecha">
+            {{ tarea.fecha_vencimiento|date:"d/m/Y" }}
+        </span>
+
+        <div class="task-actions">
+
+            <a href="{% url 'editar_tarea' tarea.id %}" class="btn-edit">
+                Editar
+            </a>
+
+            <form action="{% url 'eliminar_tarea' tarea.id %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn-delete">
+                    Eliminar
+                </button>
+            </form>
+
+        </div>
+
     </div>
     {% endfor %}
+
 </div>
 {% else %}
-<div class="empty-state"><p>No hay tareas</p></div>
+<div class="empty-state">
+    <p>No hay tareas</p>
+</div>
 {% endif %}
 
 {% if notas %}
 <div class="section-header mt-lg">
     <h3>Evaluaciones</h3>
 </div>
+
 {% for nota in notas %}
 <div class="evaluaciones-card">
+
     <div class="eval-info">
         <h4>{{ nota.evaluacion.titulo }}</h4>
         <p>{{ nota.evaluacion.materia.nombre }}</p>
     </div>
+
     {% if nota.valor %}
-        <span class="eval-nota">{{ nota.valor }}</span>
+        <span class="eval-nota">
+            {{ nota.valor }}
+        </span>
     {% else %}
-        <span class="eval-nota pendiente">Pendiente</span>
+        <span class="eval-nota pendiente">
+            Pendiente
+        </span>
     {% endif %}
+
 </div>
 {% endfor %}
 {% endif %}
+
 {% endblock %}

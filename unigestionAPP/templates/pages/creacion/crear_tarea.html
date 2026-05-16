@@ -63,11 +63,6 @@
             <input type="date" name="fecha_vencimiento" id="fecha_vencimiento" required value="{{ fecha_vencimiento|default:'' }}">
         </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <p class="error">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
 
         <button type="submit" class="btn-submit">Crear Tarea</button>
     </form>

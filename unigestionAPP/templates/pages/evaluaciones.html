@@ -1,3 +1,84 @@
-<a href="{% url 'añadir_nota' evaluacion.id %}" class="btn-nota">
-    Añadir nota
-</a>
+{% extends '../layouts/base.html' %}
+
+{% block content %}
+
+<div class="detail-header">
+    <a href="{% url 'Dashboard' %}" class="back-link">
+        ←
+    </a>
+</div>
+
+<h1 class="page-title">Evaluaciones</h1>
+
+<p class="page-subtitle">
+    Gestiona tus evaluaciones
+</p>
+
+{% if evaluaciones %}
+
+<div class="task-table">
+
+    <div class="task-table-header">
+        <span>Materia</span>
+        <span>Evaluación</span>
+        <span>Fecha</span>
+        <span>Acciones</span>
+    </div>
+
+    {% for evaluacion in evaluaciones %}
+
+    <div class="task-table-row">
+
+        <span>
+            {{ evaluacion.materia.nombre }}
+        </span>
+
+        <span>
+            {{ evaluacion.titulo }}  - {{ evaluacion.get_tipo_display}}
+        </span>
+
+        <span class="fecha">
+            {{ evaluacion.fecha|date:"d/m/Y" }}
+        </span>
+
+        <div class="task-actions">
+
+            <a
+                href="{% url 'editar_evaluacion' evaluacion.id %}"
+                class="btn-edit"
+            >
+                Editar
+            </a>
+
+            <form
+                action="{% url 'eliminar_evaluacion' evaluacion.id %}"
+                method="POST"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn-delete"
+                >
+                    Eliminar
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+    <p>No hay evaluaciones</p>
+</div>
+
+{% endif %}
+
+{% endblock %}

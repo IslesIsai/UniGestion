@@ -89,6 +89,42 @@
 <div class="empty-state"><p>No hay tareas</p></div>
 {% endif %}
 
+
+<div class="section-header">
+    <h3>Evaluaciones</h3>
+    <a href="{% url 'evaluaciones' %}">Ver todo
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+        </svg>
+    </a>
+</div>
+{% if evaluaciones %}
+<div class="task-table">
+    <div class="task-table-header">
+        <span>Materia</span>
+        <span>Evaluación</span>
+        <span>Fecha</span>
+    </div>
+
+    {% for evaluacion in evaluaciones %}
+    <div class="task-table-row">
+        <span>{{ evaluacion.materia.nombre }}</span>
+        <span>{{ evaluacion.titulo }}</span>
+        <span class="fecha">
+            {{ evaluacion.fecha|date:"m/d/Y" }}
+        </span>
+    </div>
+    {% endfor %}
+</div>
+
+{% else %}
+<div class="empty-state">
+    <p>No hay evaluaciones</p>
+</div>
+{% endif %}
+
+
+
 <!-- Materias -->
 <div class="section-header">
     <h3>Materias</h3>

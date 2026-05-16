@@ -1,0 +1,111 @@
+{% extends "../../layouts/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="detail-header">
+    <a href="{% url 'tareas' %}" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+        </svg>
+    </a>
+</div>
+
+<h1 class="page-title">Editar Tarea</h1>
+<p class="page-subtitle">Modifica la información de tu tarea</p>
+
+<div class="create-links">
+    <a href="{% url 'crear_materia' %}">Materia</a>
+    <a href="{% url 'añadir_horario' %}">Horario</a>
+    <a href="{% url 'crear_tarea' %}">Tarea</a>
+    <a href="{% url 'crear_evaluacion' %}">Evaluacion</a>
+</div>
+
+<div class="form-page">
+
+    <form method="POST" class="auth-form">
+        {% csrf_token %}
+
+        <select name="materia" id="materia" required>
+            <option value="">Seleccionar materia</option>
+
+            {% for materia in materias %}
+            <option value="{{ materia.id }}"
+                {% if tarea.materia.id == materia.id %}selected{% endif %}>
+                {{ materia.nombre }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+            </svg>
+
+            <input
+                type="text"
+                name="titulo"
+                id="titulo"
+                maxlength="255"
+                placeholder="Titulo de tarea"
+                required
+                value="{{ tarea.titulo }}"
+            >
+        </div>
+
+        <select name="prioridad" id="prioridad" required>
+            <option value="">Selecciona la prioridad</option>
+
+            {% for valor, texto in prioridades %}
+            <option value="{{ valor }}"
+                {% if tarea.prioridad == valor %}selected{% endif %}>
+                {{ texto }}
+            </option>
+            {% endfor %}
+        </select>
+
+
+        <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+
+            <textarea
+                name="descripcion"
+                id="descripcion"
+                placeholder="Describe tu tarea:"
+            >{{ tarea.descripcion }}</textarea>
+        </div>
+
+        <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+
+            <input
+                type="date"
+                name="fecha_vencimiento"
+                id="fecha_vencimiento"
+                required
+                value="{{ tarea.fecha_vencimiento|date:'Y-m-d' }}"
+            >
+        </div>
+
+
+
+        <button type="submit" class="btn-submit">
+            Guardar Cambios
+        </button>
+
+    </form>
+
+</div>
+{% endblock %}

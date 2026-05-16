@@ -48,11 +48,6 @@
                    placeholder="Nota obtenida">
         </div>
 
-        {% if messages %}
-            {% for message in messages %}
-                <p class="error">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
 
         <button type="submit" class="btn-submit">
             {% if nota_existente %}

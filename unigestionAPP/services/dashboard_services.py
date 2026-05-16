@@ -1,4 +1,4 @@
-from unigestionAPP.models import Horario,Tarea,Materia
+from unigestionAPP.models import Horario,Tarea,Materia,Evaluacion
 from datetime import datetime
 def horarios_materias(usuario):
     dias = {
@@ -34,3 +34,9 @@ def progreso(usuario):
     else:
         porcentaje = 0
     return completadas,total,porcentaje
+
+def evaluaciones(usuario):
+    return Evaluacion.objects.filter(
+        materia__usuario = usuario
+    ).order_by('fecha')
+
