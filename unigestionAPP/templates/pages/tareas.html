@@ -5,7 +5,7 @@
 
 {% block content %}
     <div class="volver">
-
+        <a href="{% url 'Dashboard' %}">← Dashboard</a>
     </div>
     <h1>Tareas</h1>
     <p>Todo lo que tienes que hacer</p>
@@ -14,14 +14,17 @@
         <div class="barra">
             <h3>Materia</h3>
             <h3>Vencimiento</h3>
-        {% for tarea in tareas %}
-      <div class="tarea">
-        <h4>{{tarea.materia.nombre}}</h4>
-        <p>{{tarea.titulo}}</p>
-        <p>{{tarea.fecha_vencimiento|date:'d/m/Y'}}</p>
         </div>
+        {% for tarea in tareas %}
+            <div class="tarea">
+                <h4>{{ tarea.materia.nombre }}</h4>
+                <p>{{ tarea.titulo }}</p>
+                <p>{{ tarea.fecha_vencimiento|date:'d/m/Y' }}</p>
+                <span class="prioridad {{ tarea.prioridad|lower }}">{{ tarea.get_prioridad_display }}</span>
+                <span>{% if tarea.completada %}✓ Completada{% else %}Pendiente{% endif %}</span>
+            </div>
         {% empty %}
-        <p>no hay tareas</p>
+            <p>No hay tareas registradas</p>
         {% endfor %}
     </div>
 
@@ -30,15 +33,19 @@
             <h3>Evaluaciones</h3>
         </div>
         {% for nota in notas %}
-          <h4>{{nota.evaluacion.titulo}}</h4>
-          <h4>{{nota.evaluacion.materia.nombre}}</h4>
-          <p>{% if nota.valor %}
-                {{nota.valor}}
-                {% else %}
-                Pendiente
-          {% endif %}
-        </p>
-        <div class="editar"></div>
+            <div class="evaluacion-item">
+                <h4>{{ nota.evaluacion.titulo }}</h4>
+                <h4>{{ nota.evaluacion.materia.nombre }}</h4>
+                <p>
+                    {% if nota.valor %}
+                        {{ nota.valor }}
+                    {% else %}
+                        Pendiente
+                    {% endif %}
+                </p>
+            </div>
+        {% empty %}
+            <p>No hay evaluaciones con notas</p>
         {% endfor %}
     </div>
 {% endblock %}

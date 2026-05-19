@@ -1,0 +1,58 @@
+{% extends "../../layouts/base.html" %}
+{% load static %}
+{% block page_css %}
+
+{% endblock %}
+
+{% block content %}
+  <h1>Crear Tarea</h1>
+  <p>Agrega una nueva tarea a tu lista</p>
+
+  <form action="{% url 'crear_tarea' %}" method="post">
+    {% csrf_token %}
+
+    <label for="titulo">Título:</label>
+    <input type="text" name="titulo" id="titulo" maxlength="200" required
+           value="{{ titulo|default:'' }}" placeholder="Título de la tarea">
+
+    <label for="descripcion">Descripción:</label>
+    <textarea name="descripcion" id="descripcion" placeholder="Descripción de la tarea">{{ descripcion|default:'' }}</textarea>
+
+    <label for="fecha_vencimiento">Fecha de vencimiento:</label>
+    <input type="date" name="fecha_vencimiento" id="fecha_vencimiento" required
+           value="{{ fecha_vencimiento|default:'' }}">
+
+    <label for="prioridad">Prioridad:</label>
+    <select name="prioridad" id="prioridad" required>
+        {% for valor, texto in prioridades %}
+            <option value="{{ valor }}" {% if prioridad_seleccionada == valor %}selected{% endif %}>
+                {{ texto }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <label for="materia">Materia:</label>
+    <select name="materia" id="materia" required>
+        <option value="">Seleccionar materia</option>
+        {% for materia in materias %}
+            <option value="{{ materia.id }}" {% if materia_seleccionada == materia.id|stringformat:"s" %}selected{% endif %}>
+                {{ materia.nombre }}
+            </option>
+        {% empty %}
+            <option disabled>No tienes materias activas</option>
+        {% endfor %}
+    </select>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <button type="submit">Crear tarea</button>
+    <a href="{% url 'Tareas' %}">Cancelar</a>
+  </form>
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}

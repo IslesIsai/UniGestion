@@ -1,15 +1,19 @@
 from django.shortcuts import render
-from unigestionAPP.services.tareas_services import obtener_tareas,obtener_nota
+from unigestionAPP.services.tareas_services import obtener_tareas, obtener_notas
+from unigestionAPP.view.auth_view import obtener_usuario
+from django.shortcuts import redirect
 
 
 def tarea_view(request):
-    tareas = obtener_tareas()
-    notas = obtener_nota()
+    usuario = obtener_usuario(request)
+    if not usuario:
+        return redirect('login')
+
+    tareas = obtener_tareas(usuario)
+    notas = obtener_notas(usuario)
 
     contexto = {
-        'tareas':tareas,
-        'notas':notas,
+        'tareas': tareas,
+        'notas': notas,
     }
-    return render(request,'pages/tareas.html',contexto)
-
-    
+    return render(request, 'pages/tareas.html', contexto)

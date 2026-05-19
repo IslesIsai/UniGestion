@@ -11,7 +11,7 @@
     <ul>
         <li><a href="{% url 'lista_materias' %}">Todas</a></li>
         <li><div class="linea"></div></li>
-        <li><a href="{% url 'lista_materias' %}?estado=activa" >Activas</a></li>
+        <li><a href="{% url 'lista_materias' %}?estado=activa">Activas</a></li>
         <li><div class="linea"></div></li>
         <li><a href="{% url 'lista_materias' %}?estado=finalizada">Finalizadas</a></li>
     </ul>
@@ -19,31 +19,26 @@
     <div class="materias">
         {% for materia in materias %}
         <a href="{% url 'detalle_materia' materia.id %}" class="fondo">
-          <h3>{{materia.nombre}}</h3>
-          <p>prof: {{materia.profesor.nombre}}</p>
-          <div class="circulo">
-            {{materia.promedio}}
-          </div>
-          {% if materia.activa %}
-            <p>Activa</p>
-          {% else %}
-            <p>Finalizadas</p>
-          {% endif %}
-          <div class="flecha">
-        
-          </div>
-          <div class="dias-semana">
-            <span class="dia">L</span>
-            <span class="dia">M</span>
-            <span class="dia">X</span>
-            <span class="dia">J</span>
-            <span class="dia">D</span>
-            <span class="dia">V</span>
-            <span class="dia">S</span>
-        </div>
+            <h3>{{ materia.nombre }}</h3>
+            <p>Prof: {{ materia.profesor.nombre }}</p>
+            {% if materia.activa %}
+                <p class="estado activa">Activa</p>
+            {% else %}
+                <p class="estado finalizada">Finalizada</p>
+            {% endif %}
+            <div class="flecha"></div>
+            <div class="dias-semana">
+                <span class="dia">L</span>
+                <span class="dia">M</span>
+                <span class="dia">X</span>
+                <span class="dia">J</span>
+                <span class="dia">V</span>
+                <span class="dia">S</span>
+                <span class="dia">D</span>
+            </div>
         </a>
         {% empty %}
-          <p>no hay materias para este filtro</p>
+            <p>No hay materias para este filtro</p>
         {% endfor %}
     </div>
   </div>

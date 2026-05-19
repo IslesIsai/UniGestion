@@ -1,0 +1,42 @@
+{% extends "../../layouts/base.html" %}
+{% load static %}
+{% block page_css %}
+
+{% endblock %}
+
+{% block content %}
+  <h1>Agregar Nota</h1>
+  <p>Registra la nota de una evaluación</p>
+
+  <form action="{% url 'añadir_nota' %}" method="post">
+    {% csrf_token %}
+
+    <label for="evaluacion">Evaluación:</label>
+    <select name="evaluacion" id="evaluacion" required>
+        <option value="">Seleccionar evaluación</option>
+        {% for evaluacion in evaluaciones %}
+            <option value="{{ evaluacion.id }}">
+                {{ evaluacion.materia.nombre }} — {{ evaluacion.titulo }} ({{ evaluacion.get_tipo_display }})
+            </option>
+        {% empty %}
+            <option disabled>No hay evaluaciones pendientes de nota</option>
+        {% endfor %}
+    </select>
+
+    <label for="valor">Nota (0 - 100):</label>
+    <input type="number" name="valor" id="valor" required
+           step="0.01" min="0" max="100" placeholder="Ej: 85.50">
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <button type="submit">Guardar nota</button>
+    <a href="{% url 'Tareas' %}">Cancelar</a>
+  </form>
+{% endblock %}
+
+{% block scripts %}
+{% endblock %}

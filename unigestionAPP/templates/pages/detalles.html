@@ -5,53 +5,90 @@
 
 {% block content %}
     <div class="volver">
-      {{usuario.nombre}}
+        <a href="{% url 'lista_materias' %}">← Volver</a>
     </div>
     <h1>Detalles</h1>
-    <p>Detalles sobre {{materia.nombre}}</p>
+    <p>Detalles sobre {{ materia.nombre }}</p>
 
     <div class="linea"></div>
 
-    <h2>{{materia.nombre}}</h2>
-    <h3>{{materia.profesor.nombre}}</h3>
-    <span>{% if materia.activa %}
-      activa
-      {% else %}
-        finalizada
-      {% endif %}
-      </span>
-      <div class="dias-semana">
-            <a href="?dia=LUN" class="dia {% if dia_seleccionado == 'LUN' %} selected {% endif %}">L</a>
-            <a href="?dia=MAR" class="dia {% if dia_seleccionado == 'MAR' %} selected {% endif %}">M</a>
-            <a href="?dia=MIE" class="dia {% if dia_seleccionado == 'MIE' %} selected {% endif %}">X</a>
-            <a href="?dia=JUE" class="dia {% if dia_seleccionado == 'JUE' %} selected {% endif %}">J</a>
-            <a href="?dia=VIE" class="dia {% if dia_seleccionado == 'VIE' %} selected {% endif %}">V</a>
-            <a href="?dia=SAB" class="dia {% if dia_seleccionado == 'SAB' %} selected {% endif %}">S</a>
-            <a href="?dia=DOM" class="dia {% if dia_seleccionado == 'DOM' %} selected {% endif %}">D</a>
-        </div>
+    <h2>{{ materia.nombre }}</h2>
+    <h3>{{ materia.profesor.nombre }}</h3>
+    <span>
+        {% if materia.activa %}
+            Activa
+        {% else %}
+            Finalizada
+        {% endif %}
+    </span>
 
-        <div class="horarios">
+    {% if promedio is not None %}
+        <p>Promedio: <strong>{{ promedio }}</strong></p>
+    {% else %}
+        <p>Sin notas registradas</p>
+    {% endif %}
+
+    <div class="dias-semana">
+        <a href="?dia=LUN" class="dia {% if dia_seleccionado == 'LUN' %}selected{% endif %}">L</a>
+        <a href="?dia=MAR" class="dia {% if dia_seleccionado == 'MAR' %}selected{% endif %}">M</a>
+        <a href="?dia=MIE" class="dia {% if dia_seleccionado == 'MIE' %}selected{% endif %}">X</a>
+        <a href="?dia=JUE" class="dia {% if dia_seleccionado == 'JUE' %}selected{% endif %}">J</a>
+        <a href="?dia=VIE" class="dia {% if dia_seleccionado == 'VIE' %}selected{% endif %}">V</a>
+        <a href="?dia=SAB" class="dia {% if dia_seleccionado == 'SAB' %}selected{% endif %}">S</a>
+        <a href="?dia=DOM" class="dia {% if dia_seleccionado == 'DOM' %}selected{% endif %}">D</a>
+    </div>
+
+    <div class="horarios">
         {% if dia_seleccionado %}
             {% if horarios %}
-            <h4>Horarios:</h4>
-              {% for horario in horarios %}
-                <div class="horario-card">
-                  
-                  <p>{{horario.hora_inicio|time:"g:i A"}}</p>
-                  <p>{{horario.hora_final|time:"g:i A"}}</p>
-              
-                
-                  {% if horario.edificio_aula %}
-                    <p>Aula: {{ horario.edificio_aula.aula }}</p>
-                  {% endif %}
-              
-                </div>
-              {% endfor %}
-
-              {% else %}
-              <p> No tienes clases pendientes</p>
-
+                <h4>Horarios:</h4>
+                {% for horario in horarios %}
+                    <div class="horario-card">
+                        <p>{{ horario.hora_inicio|time:"g:i A" }} - {{ horario.hora_final|time:"g:i A" }}</p>
+                        {% if horario.edificio_aula %}
+                            <p>Aula: {{ horario.edificio_aula.aula }}</p>
+                            {% if horario.edificio_aula.nombre_edificio %}
+                                <p>Edificio: {{ horario.edificio_aula.nombre_edificio }}</p>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No tienes clases este día</p>
+            {% endif %}
         {% endif %}
-    {% endif %}
+    </div>
+
+    <div class="evaluaciones-section">
+        <h3>Evaluaciones</h3>
+        {% for evaluacion in evaluaciones %}
+            <div class="evaluacion-card">
+                <p><strong>{{ evaluacion.titulo }}</strong> — {{ evaluacion.get_tipo_display }}</p>
+                <p>Fecha: {{ evaluacion.fecha|date:"d/m/Y" }}</p>
+                <p>Ponderación: {{ evaluacion.ponderacion }}%</p>
+                {% if evaluacion.nota %}
+                    <p>Nota: {{ evaluacion.nota.valor }}</p>
+                {% else %}
+                    <p>Sin nota — <a href="{% url 'añadir_nota' %}">Agregar nota</a></p>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>No hay evaluaciones registradas</p>
+        {% endfor %}
+    </div>
+
+    <div class="tareas-section">
+        <h3>Tareas</h3>
+        {% for tarea in tareas %}
+            <div class="tarea-card">
+                <p><strong>{{ tarea.titulo }}</strong></p>
+                <p>{{ tarea.descripcion }}</p>
+                <p>Vence: {{ tarea.fecha_vencimiento|date:"d/m/Y" }}</p>
+                <p>Prioridad: {{ tarea.get_prioridad_display }}</p>
+                <p>{% if tarea.completada %}Completada{% else %}Pendiente{% endif %}</p>
+            </div>
+        {% empty %}
+            <p>No hay tareas registradas</p>
+        {% endfor %}
     </div>
 {% endblock %}

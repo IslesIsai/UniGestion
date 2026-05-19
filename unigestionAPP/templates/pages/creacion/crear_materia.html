@@ -4,23 +4,35 @@
   
 {% endblock %}
 {% block content %}
-<form action="{% url 'crear_materia' %}" method="POST">
+  <h1>Crear Materia</h1>
+  <p>Agrega una nueva asignatura</p>
+
+  <form action="{% url 'crear_materia' %}" method="POST">
     {% csrf_token %}
-    <label for="nombre">
-        <input type="text" name="nombre" id="nombre" maxlength="255" required>
-    </label>
-    <label for="profesores_existentes">Profesores existentes:</label>
-        <select name="profesor_existente" id="profesor_existente">
-        <option value="">Seleccionar profesor:</option>
+
+    <label for="nombre">Nombre de la materia:</label>
+    <input type="text" name="nombre" id="nombre" maxlength="255" required
+           placeholder="Ej: Cálculo I">
+
+    <label for="profesor_existente">Profesor existente (opcional):</label>
+    <select name="profesor_existente" id="profesor_existente">
+        <option value="">Seleccionar profesor</option>
         {% for profesor in profesores %}
-          <option value="{{profesor.id}}">{{profesor.nombre}}</option>
+            <option value="{{ profesor.id }}">{{ profesor.nombre }} {{ profesor.apellido }}</option>
         {% endfor %}
     </select>
-    <label for="profesor_nuevo">Profesor nuevo:</label>
-        
-        <input type="text" name="profesor_nuevo" id="profesor_nuevo">
-    
+
+    <label for="profesor_nuevo">O agregar nuevo profesor:</label>
+    <input type="text" name="profesor_nuevo" id="profesor_nuevo"
+           placeholder="Nombre del nuevo profesor">
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
 
     <button type="submit">Crear materia</button>
-</form>
+    <a href="{% url 'lista_materias' %}">Cancelar</a>
+  </form>
 {% endblock %}
